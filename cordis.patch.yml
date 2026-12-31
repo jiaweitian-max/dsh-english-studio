@@ -1,0 +1,4 @@
+- insert:
+    - id: english-studio
+      name: dsh-bundle-english-studio
+      config: {}
