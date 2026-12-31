@@ -6,7 +6,7 @@ export const showFloatingCall=(insideStudio,state)=>!insideStudio&&(state.phase!
 // Owned by the client plugin, not by either view. Leaving a main panel only
 // unsubscribes its view; it must never close the gateway or microphone.
 export function createCall(ctx, {t, defaults, empty, dial=connect, capture=openAudio, now=()=>performance.now(), page=globalThis.window}={}) {
-  let state={link:'pending',settings:defaults,memory:empty,phase:'idle',messages:[],responding:false,elapsed:0,level:0,muted:false,notice:null,saveFailed:false,callError:null,callVersion:0};
+  let state={link:'pending',settings:defaults,memory:empty,phase:'idle',inputMode:'voice',messages:[],responding:false,elapsed:0,level:0,muted:false,notice:null,saveFailed:false,callError:null,callVersion:0};
   let channel, device, speech, connection, generation=0, serial=0, disposed=false;
   let timer, guard, noticeTimer, since=null, total=0, lastLevel=-Infinity, mutedBeforePause=false;
   const subscribers=new Set();
@@ -37,7 +37,7 @@ export function createCall(ctx, {t, defaults, empty, dial=connect, capture=openA
     if(previous){try{previous.stopPlayback();}catch{}try{Promise.resolve(previous.close()).catch(()=>{});}catch{}}
   }
   function stopSpeech(){if(speech){speech=null;globalThis.speechSynthesis?.cancel();}}
-  function finishLocal(){++serial;release();stopClock();stopSpeech();patch({phase:'idle',responding:false,level:0,muted:false});}
+  function finishLocal(){++serial;release();stopClock();stopSpeech();patch({phase:'idle',inputMode:'voice',responding:false,level:0,muted:false});}
   function event(ev){
     switch(ev?.type){
       case 'ready':
@@ -90,12 +90,12 @@ export function createCall(ctx, {t, defaults, empty, dial=connect, capture=openA
     });
     return connection;
   }
-  async function start({topic,context=''}={}){
+  async function start({topic,context='',playbackOnly=false}={}){
     if(disposed||state.phase!=='idle'||state.link!=='ok'||!state.settings.hasKey)return;
     const ticket=++serial;
     const current=()=>!disposed&&ticket===serial;
     total=0;lastLevel=-Infinity;mutedBeforePause=false;stopSpeech();notify(null);
-    patch({phase:'permission',messages:[],responding:false,elapsed:0,muted:false,level:0,callError:null,callVersion:state.callVersion+1});
+    patch({phase:playbackOnly?'connecting':'permission',inputMode:playbackOnly?'text':'voice',messages:[],responding:false,elapsed:0,muted:false,level:0,callError:null,callVersion:state.callVersion+1});
     const fault=error=>{
       if(!current())return;
       finishLocal();reportCallError(error||t('未能启动麦克风。请检查浏览器权限和输入设备。'));req('stop').catch(()=>{});
@@ -110,7 +110,7 @@ export function createCall(ctx, {t, defaults, empty, dial=connect, capture=openA
         if(!current()||state.phase!=='live')return;
         const text={backlog:'这条回复的音频过长，超出缓冲的部分请看字幕。通话可继续。',device:'暂时无法播放这条回复，请看字幕。通话可继续。',chunk:'有一小段音频未能播放，请看字幕。通话可继续。'}[reason];
         if(text)notify(t(text));
-      }});
+      },playbackOnly:Boolean(playbackOnly)});
       if(!current()){await candidate.close();return;}
       device=candidate;patch({phase:'connecting'});
       guard=setTimeout(()=>fault(Error(t('语音连接超时，请检查地域、模型和网络后重试。'))),35000);
@@ -133,7 +133,7 @@ export function createCall(ctx, {t, defaults, empty, dial=connect, capture=openA
     finally{if(state.phase==='stopping')finishLocal();}
   }
   function mute(){
-    if(state.phase!=='live'||!device)return;
+    if(state.phase!=='live'||!device||state.inputMode==='text')return;
     const muted=!state.muted;
     try{device.mute(muted);patch({muted,level:0});}catch(error){reportCallError(error);}
   }
@@ -153,7 +153,7 @@ export function createCall(ctx, {t, defaults, empty, dial=connect, capture=openA
   async function sendText(text){if(state.phase!=='live')return;device?.stopPlayback();patch({responding:false});await req('text',{text});}
   function speak(text){
     const synth=globalThis.speechSynthesis;
-    if(!synth||!globalThis.SpeechSynthesisUtterance){notify(t('系统朗读不可用。'),true);return;}
+    if(!synth||typeof synth.speak!=='function'||!globalThis.SpeechSynthesisUtterance){notify(t('系统朗读不可用。'),true);return;}
     stopSpeech();try{
       const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';speech=utterance;
       utterance.onend=()=>{if(speech===utterance)speech=null;};

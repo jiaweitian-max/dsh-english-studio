@@ -19,6 +19,21 @@ test('audio graph chooses the fallback, schedules native 24k audio, releases the
     audio.play(Buffer.alloc(12004).toString('base64'));assert.ok(plays.length>=2);assert.ok(plays[1]>plays[0]);audio.stopPlayback();assert.equal(stops,plays.length);await audio.close();await audio.close();assert.equal(stopped,1);assert.equal(ctxClosed,1);assert.equal(processor.onaudioprocess,null);
   }finally{for(const [key,desc] of originals){if(desc)Object.defineProperty(globalThis,key,desc);else delete globalThis[key];}}
 });
+test('playback-only mode skips getUserMedia and still schedules playback cleanly',async()=>{
+  const {openAudio}=await import('../src/audio.js');const node=()=>({connect(){},disconnect(){}});let ctxClosed=0,plays=[],stops=0,micAsked=0;
+  class AC{constructor(){this.sampleRate=48000;this.destination=node();this.currentTime=1;this.state='running';}resume(){return Promise.resolve()}
+    createBuffer(ch,n,rate){return {copyToChannel(){},duration:n/rate}}createBufferSource(){return {...node(),start(at){plays.push(at)},stop(){stops++}}}async close(){ctxClosed++}}
+  const originals=new Map();function set(k,v){originals.set(k,Object.getOwnPropertyDescriptor(globalThis,k));Object.defineProperty(globalThis,k,{value:v,configurable:true});}
+  set('AudioContext',AC);set('navigator',{mediaDevices:{getUserMedia:async()=>{micAsked++;throw Object.assign(Error('denied'),{name:'NotAllowedError'});}}});
+  try{
+    const audio=await openAudio({playbackOnly:true,onError:e=>assert.fail(e)});
+    assert.equal(micAsked,0);assert.equal(audio.playbackOnly,true);
+    audio.play(Buffer.alloc(12004).toString('base64'));assert.ok(plays.length>=2);
+    audio.mute(true);audio.stopPlayback();assert.equal(stops,plays.length);
+    await audio.close();assert.equal(ctxClosed,1);
+    await assert.rejects(openAudio({playbackOnly:false}),/麦克风权限未开启.*无麦文字练习/);
+  }finally{for(const [key,desc] of originals){if(desc)Object.defineProperty(globalThis,key,desc);else delete globalThis[key];}}
+});
 
 async function player(options={}){
   const {createPlaybackQueue}=await import('../src/audio.js');

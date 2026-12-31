@@ -37,7 +37,9 @@ async function getChannel(ctx) {
     promise.catch(() => { if (mounting.get(ctx) === promise) mounting.delete(ctx); });
   }
   await promise;
-  const service = ctx.get(`remote:${NAME}`);
+  // DSH 0.4 uses colon-separated associated service keys (`remote:<name>`),
+  // while DSH 0.3 (used by DSH Go's bundled engine) uses dotted keys (`remote.<name>`).
+  const service = ctx.get(`remote:${NAME}`) || ctx.get(`remote.${NAME}`);
   if (!service) throw Error('DSH 未能挂载英语工作台通信服务。');
   return service.channel();
 }

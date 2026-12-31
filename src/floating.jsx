@@ -38,8 +38,10 @@ export function makeFloating(React, t) {
     return <button type="button" {...props}><Icon name={icon}/>{children}</button>;
   }
 
-  return function Floating({phase, muted, messages = [], elapsed, responding, onMute, onPause, onResume, onEnd, onReturn, error, notice, onRetry, onDismiss}) {
-    const [minimized, setMinimized] = useState(false);
+  const preferCompact = () => Boolean(globalThis.window?.matchMedia?.('(max-width: 600px), (pointer: coarse)')?.matches);
+
+  return function Floating({phase, inputMode = 'voice', muted, messages = [], elapsed, responding, onMute, onPause, onResume, onEnd, onReturn, error, notice, onRetry, onDismiss}) {
+    const [minimized, setMinimized] = useState(preferCompact);
     const [size,setSize]=useState(loadFloatSize);
     const [resizing,setResizing]=useState(false);
     const panel=useRef(null), drag=useRef(null), sizeRef=useRef(size);
@@ -54,7 +56,8 @@ export function makeFloating(React, t) {
     const pending = phase === 'permission' || phase === 'connecting';
     const errorText = typeof error === 'string' ? error : (error?.text || error?.message || '');
     const compact = minimized && !errorText && !onRetry;
-    const micOpen = live && !muted;
+    const textOnly = inputMode === 'text';
+    const micOpen = live && !textOnly && !muted;
     const status = t(phaseLabels[phase] || phaseLabels.idle);
     // Bound the floating transcript without discarding anything from the call history.
     const visible = messages.filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.text === 'string' && m.text.trim()).slice(-24);
@@ -102,7 +105,7 @@ export function makeFloating(React, t) {
       e.preventDefault();applySize(resizeFloatFromCorner(bounds,...delta,bounds.available),true);
     }
 
-    return <section ref={panel} className={'es-float'+(compact?' es-float-compact':'')+(resizing?' es-float-resizing':'')} aria-labelledby={titleId} style={{'--es-float-width':`${size.width}px`,'--es-float-height':`${size.height}px`}}>
+    return <section ref={panel} data-dsh-adapt="off" className={'es-float'+(compact?' es-float-compact':'')+(resizing?' es-float-resizing':'')} aria-labelledby={titleId} style={{'--es-float-width':`${size.width}px`,'--es-float-height':`${size.height}px`}}>
       <style>{css}</style>
       {!compact&&<>
         <span id={resizeHelpId} className="es-float-sr">{t('拖动左上角或按方向键调整宽高，按回车恢复默认尺寸。')}</span>
@@ -114,7 +117,7 @@ export function makeFloating(React, t) {
           <h2 id={titleId}>{t('实时语音练习')}</h2>
           <div className="es-float-state">
             <span className={'es-float-state-dot'+(micOpen?' es-float-mic-on':paused?' es-float-paused':'')} aria-hidden="true"/>
-            <span role="status">{status}{live && ` · ${t(micOpen?'麦克风开启':'麦克风已静音')}`}</span>
+            <span role="status">{status}{live && ` · ${t(textOnly?'无麦模式':micOpen?'麦克风开启':'麦克风已静音')}`}</span>
             {(live || paused || finishing) && <span className="es-float-time">{formatTime(elapsed)}</span>}
           </div>
         </div>
@@ -135,7 +138,7 @@ export function makeFloating(React, t) {
       </div>
       {!compact && live && responding && <p className="es-float-speaking">{t('正在接收回复')}</p>}
       <footer className="es-float-actions" aria-label={t('通话控制')}>
-        {live && <Button icon={muted?'mute':'mic'} aria-pressed={muted} onClick={onMute}>{t(muted?'开启麦克风':'静音')}</Button>}
+        {live && !textOnly && <Button icon={muted?'mute':'mic'} aria-pressed={muted} onClick={onMute}>{t(muted?'开启麦克风':'静音')}</Button>}
         {(live||paused) && <Button icon={paused?'play':'pause'} onClick={paused?onResume:onPause}>{t(paused?'继续练习':'暂停')}</Button>}
         {onRetry && <Button icon="back" onClick={onRetry}>{t('重试保存字幕')}</Button>}
         {(live||paused||pending||finishing) && <Button className="es-float-end" icon="stop" onClick={onEnd} disabled={finishing}>{t(finishing?'正在结束':pending?'取消连接':'结束并保存')}</Button>}

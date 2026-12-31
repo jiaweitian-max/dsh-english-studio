@@ -147,12 +147,19 @@ const recorderCode=`class EnglishStudioTap extends AudioWorkletProcessor {
   constructor(){super();this.buf=new Float32Array(2048);this.pos=0;}
   process(inputs){const f=inputs[0]?.[0];if(f){let i=0;while(i<f.length){const n=Math.min(this.buf.length-this.pos,f.length-i);this.buf.set(f.subarray(i,i+n),this.pos);i+=n;this.pos+=n;if(this.pos===this.buf.length){const b=this.buf;this.buf=new Float32Array(2048);this.pos=0;this.port.postMessage(b,[b.buffer]);}}}return true;}}
 registerProcessor('english-studio-tap',EnglishStudioTap);`;
-export async function openAudio({onChunk,onLevel,onError,onPlaybackNotice}){
+export async function openAudio({onChunk,onLevel,onError,onPlaybackNotice,playbackOnly=false}){
   const AC=globalThis.AudioContext||globalThis.webkitAudioContext;
-  if(!AC||!globalThis.navigator?.mediaDevices?.getUserMedia)throw Error('当前页面无法打开麦克风，请使用本机 DSH 工作台。');
+  if(!AC)throw Error('当前页面无法播放实时语音，请使用本机 DSH 工作台或 Chrome 浏览器。');
+  if(!playbackOnly&&!globalThis.navigator?.mediaDevices?.getUserMedia)throw Error('当前页面无法打开麦克风，请使用本机 DSH 工作台。');
   const ctx=new AC({latencyHint:'interactive'});let media,input,tap,gain,ended=false,muted=false;
   const playback=createPlaybackQueue(ctx,{onNotice:onPlaybackNotice});
+  const doc=globalThis.document;
+  const ensureRunning=()=>{if(!ended&&(ctx.state==='suspended'||ctx.state==='interrupted'))ctx.resume?.().catch(()=>{});};
+  const handleVisibility=()=>{if(doc?.visibilityState==='visible')ensureRunning();};
+  doc?.addEventListener?.('visibilitychange',handleVisibility);
+  const play=base64=>{ensureRunning();playback.enqueue(base64);};
   async function close(){if(ended)return;ended=true;playback.dispose();
+    doc?.removeEventListener?.('visibilitychange',handleVisibility);
     for(const track of media?.getTracks()||[]){track.onended=null;track.stop();}
     if(tap?.port){tap.port.onmessage=null;tap.port.close();}if(tap&&'onaudioprocess' in tap)tap.onaudioprocess=null;
     for(const n of [input,tap,gain])try{n?.disconnect();}catch{}
@@ -162,6 +169,10 @@ export async function openAudio({onChunk,onLevel,onError,onPlaybackNotice}){
   try{
     // Both operations start in the original user gesture, before any await.
     const active=ctx.resume();active.catch(()=>{});
+    if(playbackOnly){
+      await active;
+      return {close,stopPlayback:playback.stop,finishPlaybackTurn:playback.finishTurn,play,mute(){},playbackOnly:true};
+    }
     media=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
     await active;
     const packed=capturePCM(ctx.sampleRate,onChunk,onLevel);
@@ -173,8 +184,17 @@ export async function openAudio({onChunk,onLevel,onError,onPlaybackNotice}){
     if(!tap){tap=ctx.createScriptProcessor(2048,1,1);tap.onaudioprocess=e=>receive(e.inputBuffer.getChannelData(0));}
     for(const track of media.getAudioTracks())track.onended=()=>fault(Error('麦克风已断开，请检查输入设备后重连。'));
     input.connect(tap);tap.connect(gain);
-    return {close,stopPlayback:playback.stop,finishPlaybackTurn:playback.finishTurn,play:playback.enqueue,
+    return {close,stopPlayback:playback.stop,finishPlaybackTurn:playback.finishTurn,play,playbackOnly:false,
       mute(value){if(ended)return;muted=!!value;packed.reset();for(const tr of media.getAudioTracks())tr.enabled=!muted;if(muted)onLevel?.(0);}
     };
-  }catch(e){await close();if(e?.name==='NotAllowedError')throw Error('麦克风权限未开启。请在 DSH 或系统隐私设置中允许访问后重试。');throw e;}
+  }catch(e){
+    await close();
+    if(e?.name==='NotAllowedError'||e?.name==='PermissionDeniedError'){
+      throw Error('麦克风权限未开启。若在 Android DSH Go 内置网页中，内置网页暂不支持直接开麦：可改用「无麦文字练习」（打字或键盘语音输入 + 听外教语音），或在手机 Chrome 打开本机网页地址进行全双工语音通话。');
+    }
+    if(e?.name==='NotFoundError'||e?.name==='DevicesNotFoundError'){
+      throw Error('未检测到可用麦克风。请检查输入设备，或使用「无麦文字练习」。');
+    }
+    throw e;
+  }
 }

@@ -109,4 +109,6 @@ test('AI fails explicitly for missing default model, invalid fields and provider
   }
   const host = ctx(async function* () { yield { type: 'finish', reason: { kind: 'error', failure: { message: 'private details' } } }; });
   await assert.rejects(explain(host, 'address'), /释义未能完成/);
+  const ac = new AbortController(); ac.abort();
+  await assert.rejects(explain(host, 'address', '', null, ac.signal), /已取消或超时/);
 });

@@ -4,13 +4,67 @@
   "private": true,
   "type": "module",
   "description": "A native English conversation studio with live captions, selection dictionary and shared learning memory.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jiaweitian-max/dsh-english-studio.git"
+  },
+  "keywords": ["dsh-plugin", "dsh-bundle", "english", "speaking", "dictionary", "dsh-go"],
   "icon": "./icon.svg",
-  "exports": { ".": "./index.js", "./client": "./client.js", "./package.json": "./package.json", "./locale/*.json": "./locale/*.json", "./icon": "./icon.svg" },
-  "engines": { "dsh": "^0.4.0-rc.1" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon.svg": "./icon.svg"
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0"
+  },
   "files": ["index.js", "*.cjs", "client.js", "src", "data", "test", "test-runtime", "locale", "icon.svg", "cordis.patch.yml", "README.md"],
-  "scripts": { "build": "node build.cjs", "test": "node --test test/*.cjs" },
-  "dependencies": { "ws": "^8.18.3", "zod": "^4.1.12" },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test test/*.cjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.3",
+    "zod": "^4.1.12"
+  },
   "bundleDependencies": ["ws", "zod"],
-  "devDependencies": { "esbuild": "^0.25.12" },
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" }, "client": { "platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-api-gateway"] } }
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-api-gateway"]
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "英语工作台", "en": "English Studio" },
+    "icon": "book",
+    "wants": ["message"],
+    "contributes": {
+      "message.actions": [
+        { "id": "lookup-word", "label": { "zh": "查词释义", "en": "Look up" }, "icon": "search" },
+        { "id": "ai-explain", "label": { "zh": "AI 语境释义", "en": "AI lookup" }, "icon": "sparkle" }
+      ],
+      "composer.tools": [
+        { "id": "open-studio", "label": { "zh": "英语词典", "en": "Vocab" }, "icon": "book", "panel": "studio" }
+      ],
+      "panels": [
+        {
+          "id": "studio",
+          "title": { "zh": "英语工作台", "en": "English Studio" },
+          "icon": "book",
+          "placement": ["features", "session.tab", "chat.panel"],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  }
 }

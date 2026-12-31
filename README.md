@@ -66,4 +66,28 @@ npm ci --ignore-scripts
 npm run build
 ```
 
+## 在手机端 DSH Go（Android）安装与使用
+
+插件同时兼容桌面端 DSH `0.4.x` 与 DSH Go 本机引擎 `0.3.0-rc.2`，并针对手机触屏做了专项优化：
+
+- **手机端界面优化**：自动启用 `data-dsh-adapt="off"` 防止正文单词被撑大，同时为所有按钮、表单和导航保留 ≥ 44px 触控区域；通话中自动进入**手机通话专注模式**（顶栏状态 + 全高实时字幕 + 吸底拇指控制栏 + 软键盘高度适配）；点选单词弹出**底部查词抽屉**，支持单指点按 `← +前词` / `+后词 →` 一键扩成短语，无需在手机上艰难框选。
+- **DSH Go 原生入口（`dshGo`）**：安装后在 DSH Go 原生聊天页长按或选词可直接触发「查词释义」「AI 语境释义」；在「全部功能」「对话详情 › 插件」或输入框「+」面板可打开轻量原生「英语工作台」抽屉，直接查词、管理生词本、查看练习历史和编辑学习档案，与完整网页版和 `english_studio_memory` 实时同步。
+- **Android 实时语音与无麦模式**：
+  - DSH Go Android 内置 WebView 出于安全策略会拒绝网页直接申请麦克风。如果在 App 内置网页打开英语工作台，可以直接点击 **「无麦文字练习」**——外教照常实时语音回复，你可以打字或用手机输入法的语音输入回复。
+  - 如需在 Android 上进行**开麦全双工实时语音通话**，用手机 **Chrome** 打开本机 DSH 网页地址（`http://127.0.0.1:<端口>/?token=<令牌>`），可获得与桌面端完全一致的实时语音、插话打断与同步字幕体验（建议佩戴耳机减少外放回声，也可将页面「添加到主屏幕」）。
+
+在 Android DSH Go 的本机「终端」中安装：
+
+```sh
+mkdir -p /root/.dsh/dsh-go/plugins
+cd /root/.dsh/dsh-go/plugins
+git clone https://github.com/jiaweitian-max/dsh-english-studio.git
+cd dsh-english-studio
+npm ci --ignore-scripts
+npm run build
+dsh plugin --profile web add /root/.dsh/dsh-go/plugins/dsh-english-studio
+```
+
+安装完成后，在 DSH Go「设置 › 插件 › 已安装 › 英语工作台」点击 **「重启内核以重载」**（或在引擎页重启本机引擎）即可生效。
+
 接入参考：[获取百炼 API Key](https://help.aliyun.com/zh/model-studio/get-api-key) · [千问原生实时语音 WebSocket](https://help.aliyun.com/zh/model-studio/omni-realtime-websocket-access) · [Free Dictionary API](https://dictionaryapi.dev/)。

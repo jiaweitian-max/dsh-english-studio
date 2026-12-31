@@ -1,20 +1,39 @@
 'use strict';
+const fs = require('node:fs');
 const path = require('node:path');
 const {createRequire} = require('node:module');
+
+function safeRealpath(target) {
+  if (typeof target !== 'string' || !target) return '';
+  try { return fs.realpathSync(target); } catch { return ''; }
+}
 
 // Local bundles can be symlinked outside DSH's node_modules. Use the active
 // installation's peer rather than vendoring a second Cordis/Typert runtime.
 function hostProtocol() {
   const pkg = '@deepseek-ai/dsh-typert-protocol';
-  const anchors = [
+  const entryArg = typeof process.argv[1] === 'string' && process.argv[1] && process.argv[1] !== '-' ? path.resolve(process.argv[1]) : '';
+  const mainFile = require.main?.filename || '';
+  const rawAnchors = [
     process.env.DSH_INSTALL_DIR && path.join(process.env.DSH_INSTALL_DIR, 'package.json'),
     // Packaged desktop builds may be laid out as Resources/app/dsh/... or
     // Resources/app.asar/dsh/... depending on the DSH release.
     process.resourcesPath && path.join(process.resourcesPath, 'app', 'dsh', 'package.json'),
     process.resourcesPath && path.join(process.resourcesPath, 'app.asar', 'dsh', 'package.json'),
+    // Standalone CLI and DSH Go runtimes (Android PRoot/direct, iOS NodeMobile, Linux/macOS CLI).
+    safeRealpath(entryArg),
+    entryArg,
+    safeRealpath(mainFile),
+    mainFile,
+    process.env.DSH_PROFILE_DIR && path.join(process.env.DSH_PROFILE_DIR, 'package.json'),
+    '/opt/dsh-go/dsh/package.json',
+    '/opt/dsh-app/dsh/package.json',
     __filename,
   ];
-  for (const filename of anchors.filter(Boolean)) {
+  const seen = new Set();
+  for (const filename of rawAnchors) {
+    if (typeof filename !== 'string' || !path.isAbsolute(filename) || seen.has(filename)) continue;
+    seen.add(filename);
     const loader = createRequire(filename);
     let entry;
     try { entry = loader.resolve(pkg); } catch (e) { if (e.code === 'MODULE_NOT_FOUND') continue; throw e; }

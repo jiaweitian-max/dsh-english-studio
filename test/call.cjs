@@ -107,3 +107,23 @@ test('playback backlog is a notice, never stops the call or stops capturing capt
   f.emit({type:'message',id:'a',role:'assistant',text:'Still here',final:true});f.chunk('more input');
   assert.equal(f.call.getSnapshot().messages[0].text,'Still here');assert.equal(f.sent.at(-1).payload.data,'more input');
 });
+
+test('playback-only Listen & type mode skips mic muting, plays partner audio, and resets mode on end',async t=>{
+  const captureInputs=[];
+  const {createCall}=await import('../src/call.js');
+  const played=[],sent=[],muting=[];
+  let onEvent;
+  const channel={async request(type,payload){sent.push({type,payload});return type==='init'?{memory:{profile:{},sessions:[]},settings:{hasKey:true}}:null;},send(type,payload){sent.push({type,payload});},close(){}};
+  const device={close(){},stopPlayback(){},play:d=>played.push(d),mute:v=>muting.push(v)};
+  const call=createCall({},{t:x=>x,defaults:{hasKey:false},empty:{profile:{},sessions:[]},dial:async(_,ev)=>{onEvent=ev;return channel;},capture:input=>{captureInputs.push(input);return Promise.resolve(device);}});
+  t.after(call.dispose);
+  await call.ensureConnected();
+  await call.start({topic:'Daily',playbackOnly:true});
+  assert.equal(captureInputs[0].playbackOnly,true);
+  assert.equal(call.getSnapshot().inputMode,'text');
+  onEvent({type:'ready'});
+  call.mute();assert.equal(muting.length,0);
+  await call.sendText('Hello!');assert.equal(sent.at(-1).type,'text');
+  onEvent({type:'audio',data:'pcm1'});assert.deepEqual(played,['pcm1']);
+  await call.end();assert.equal(call.getSnapshot().inputMode,'voice');
+});

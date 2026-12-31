@@ -118,3 +118,32 @@ test('installed DSH: duplex, request isolation, owner gate, pending-call cancell
   assert.equal(closed, 3); assert.equal(unload.length, 1);
   assert.equal(h.typert.local.get('englishStudioBridge/channel'), undefined);
 });
+
+test('client transport falls back to DSH 0.3 dotted remote key when colon key is absent', async () => {
+  const {connect} = await import('../src/transport.js');
+  let disposed = 0;
+  const fakeService = {
+    channel() {
+      let resolveNext;
+      const frames = [{type: 'ready', version: 1}];
+      return {
+        send(frame) { frames.push({type: 'reply', id: frame.id, ok: true, value: {echo: frame.action}}); resolveNext?.(); },
+        dispose() { disposed++; resolveNext?.(); },
+        async *[Symbol.asyncIterator]() {
+          while (!disposed) {
+            if (frames.length) { yield frames.shift(); continue; }
+            await new Promise(r => { resolveNext = r; });
+          }
+        },
+      };
+    },
+  };
+  const ctx03 = {
+    remote: { async $mount() {} },
+    get(key) { return key === 'remote.englishStudioBridge' ? fakeService : undefined; },
+  };
+  const ch = await connect(ctx03);
+  assert.deepEqual(await ch.request('init'), {echo: 'init'});
+  ch.close();
+  assert.equal(disposed, 1);
+});

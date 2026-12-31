@@ -300,36 +300,75 @@ var studio_default = `.es-root {
 .es-root .es-popactions .es-btn {font-size:12px;padding:5px 7px;min-height:28px;}
 .es-root .es-poperror {font-size:12px;color:var(--es-danger);margin:8px 0;}
 .es-root .es-disclosure {display:block;margin-top:7px;}
+.es-root .es-phrase-expand {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 4px;}
+.es-root .es-phrase-expand .es-chip {min-height:30px;padding:4px 9px;font-size:12px;color:var(--es-accent);background:var(--es-tint);border-color:color-mix(in srgb,var(--es-brand) 30%,var(--es-line));}
+.es-root .es-sheet-backdrop {position:fixed;inset:0;z-index:29;background:rgba(15,23,42,.38);backdrop-filter:blur(1px);}
+.es-root .es-pop.es-pop-sheet {position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-width:min(100vw,560px);margin-inline:auto;max-height:min(76dvh,calc(var(--es-vvh,100dvh) - 48px));border-radius:18px 18px 0 0;border-bottom:0;padding:10px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--dsh-app-inset-bottom,0px)));box-shadow:0 -10px 32px color-mix(in srgb,var(--es-text) 20%,transparent);z-index:30;}
+.es-root .es-sheet-handle {width:36px;height:4px;border-radius:999px;background:var(--es-line2);margin:0 auto 10px;}
+.es-root .es-pop.es-pop-sheet .es-popactions {gap:8px;padding-top:10px;margin-top:10px;}
+.es-root .es-pop.es-pop-sheet .es-popactions .es-btn {min-height:42px;padding:8px 12px;font-size:13px;flex:1 1 auto;}
+.es-root .es-pop.es-pop-sheet .es-phrase-expand .es-chip {min-height:36px;padding:6px 11px;font-size:13px;}
+.es-root.es-root-oncall {overflow:hidden;height:var(--es-vvh,100%);display:flex;flex-direction:column;}
+.es-root .es-mobile-call {display:flex;flex-direction:column;height:100%;min-height:0;width:100%;background:var(--es-base);}
+.es-root .es-mcall-top {flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 9px;border-bottom:1px solid var(--es-line);background:var(--es-card);}
+.es-root .es-mcall-meta {display:flex;align-items:center;gap:8px;min-width:0;flex:1;flex-wrap:wrap;}
+.es-root .es-mcall-meter {width:56px;height:6px;accent-color:var(--es-success);}
+.es-root .es-mcall-progress {margin:0;border-radius:0;}
+.es-root .es-mcall-notice {margin:8px 12px 0;}
+.es-root .es-mcall-captions {flex:1;min-height:0;max-height:none;padding:12px 12px 14px;}
+.es-root .es-mcall-dock {flex:none;display:flex;flex-direction:column;gap:8px;padding:8px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--dsh-app-inset-bottom,0px)));border-top:1px solid var(--es-line);background:var(--es-card);}
+.es-root .es-mcall-hint {font-size:11.5px;color:var(--es-sub);line-height:1.45;text-align:center;}
+.es-root .es-mcall-controls {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;}
+.es-root .es-mcall-controls .es-btn {width:100%;min-width:0;min-height:46px;padding:8px 6px;font-size:12.5px;border-radius:11px;}
+:root[data-dsh-app-layout="drawer"] .es-root .es-wrap {padding-top:max(14px,var(--dsh-app-lead-h,0px));}
+:root[data-dsh-app-layout="drawer"] .es-root.es-root-oncall .es-mcall-top {padding-top:max(10px,var(--dsh-app-lead-h,0px));}
 @container english-studio (max-width: 730px) {
   .es-root .es-grid,.es-root .es-settings {grid-template-columns:minmax(0,1fr);}
   .es-root .es-grid>aside {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
   .es-root .es-wrap {padding-top:16px;}
   .es-root .es-nav {margin-top:13px;}
 }
+@container english-studio (max-width: 560px) {
+  .es-root .es-twocol {grid-template-columns:minmax(0,1fr);gap:0;}
+}
 @container english-studio (max-width: 510px) {
   .es-root .es-grid>aside {display:flex;}
-  .es-root .es-wrap {padding:13px 11px 27px;}
+  .es-root .es-wrap {padding:13px 11px calc(28px + max(env(safe-area-inset-bottom,0px),var(--dsh-app-inset-bottom,0px)));}
   .es-root .es-brand {gap:8px;}
   .es-root .es-brandmark {width:36px;height:36px;border-radius:10px;}
   .es-root h1 {font-size:19px;}
-  .es-root .es-nav {gap:12px;margin:12px 0;}
-  .es-root .es-nav button {font-size:12px;gap:4px;}
-  .es-root .es-btn {font-size:12px;}
+  .es-root .es-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:12px 0;}
+  .es-root .es-nav button {justify-content:center;font-size:13px;gap:5px;min-height:42px;padding:8px 4px 10px;}
+  .es-root .es-btn {font-size:13px;min-height:40px;}
+  .es-root .es-hero-bottom .es-actions {width:100%;}
+  .es-root .es-hero-bottom .es-actions .es-btn {flex:1 1 auto;min-height:44px;}
+  .es-root .es-settings form .es-btn.es-primary {width:100%;min-height:44px;}
   .es-root .es-pad,.es-root .es-hero {padding:14px;}
   .es-root .es-hero h2 {margin-top:12px;}
   .es-root .es-grid,.es-root .es-settings,.es-root .es-stream {gap:10px;}
   .es-root .es-label {font-size:10px;}
-  .es-root .es-bubble-stack {max-width:calc(100% - 35px);}
+  .es-root .es-bubble-stack {max-width:calc(100% - 34px);}
   .es-root .es-avatar {width:26px;height:26px;font-size:11px;margin-top:18px;}
-  .es-root .es-bubble-body {padding:8px 12px;font-size:14px;}
-  .es-root .es-bubble-read {opacity:1;}
+  .es-root .es-bubble-body {padding:9px 12px;font-size:15px;line-height:1.72;}
+  .es-root .es-bubble-read {opacity:1;min-height:32px;padding:4px 8px;}
   .es-root .es-sectionhead {gap:6px;flex-wrap:wrap;}
   .es-root .es-entryhead {flex-wrap:wrap;}
 }
 @container english-studio (max-width: 330px) {
   .es-root .es-header {align-items:flex-start;flex-wrap:wrap;}
   .es-root .es-nav {gap:6px;overflow:auto;}
-  .es-root .es-twocol {grid-template-columns:minmax(0,1fr);gap:0;}
+  .es-root .es-mcall-controls {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (pointer: coarse), (hover: none) {
+  .es-root .es-bubble-read {opacity:1;}
+  .es-root .es-btn,.es-root .es-nav button,.es-root .es-historylink,.es-root .es-context summary {min-height:44px;}
+  .es-root .es-icononly {width:40px;min-height:40px;}
+  .es-root .es-chip {min-height:34px;padding:6px 10px;}
+  .es-root input:not([type=checkbox],[type=range]),.es-root textarea,.es-root select {min-height:44px;font-size:16px;}
+  .es-root .es-vad input[type=range] {height:36px;}
+  .es-root .es-switchrow input {width:42px;height:24px;}
+  .es-root .es-switchrow input::before {width:18px;height:18px;}
+  .es-root .es-switchrow input:checked::before {transform:translateX(18px);}
 }
 `;
 
@@ -371,7 +410,7 @@ async function getChannel(ctx) {
     });
   }
   await promise;
-  const service = ctx.get(`remote:${NAME}`);
+  const service = ctx.get(`remote:${NAME}`) || ctx.get(`remote.${NAME}`);
   if (!service) throw Error("DSH \u672A\u80FD\u6302\u8F7D\u82F1\u8BED\u5DE5\u4F5C\u53F0\u901A\u4FE1\u670D\u52A1\u3002");
   return service.channel();
 }
@@ -702,16 +741,31 @@ var recorderCode = `class EnglishStudioTap extends AudioWorkletProcessor {
   constructor(){super();this.buf=new Float32Array(2048);this.pos=0;}
   process(inputs){const f=inputs[0]?.[0];if(f){let i=0;while(i<f.length){const n=Math.min(this.buf.length-this.pos,f.length-i);this.buf.set(f.subarray(i,i+n),this.pos);i+=n;this.pos+=n;if(this.pos===this.buf.length){const b=this.buf;this.buf=new Float32Array(2048);this.pos=0;this.port.postMessage(b,[b.buffer]);}}}return true;}}
 registerProcessor('english-studio-tap',EnglishStudioTap);`;
-async function openAudio({ onChunk, onLevel, onError, onPlaybackNotice }) {
+async function openAudio({ onChunk, onLevel, onError, onPlaybackNotice, playbackOnly = false }) {
   const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
-  if (!AC || !globalThis.navigator?.mediaDevices?.getUserMedia) throw Error("\u5F53\u524D\u9875\u9762\u65E0\u6CD5\u6253\u5F00\u9EA6\u514B\u98CE\uFF0C\u8BF7\u4F7F\u7528\u672C\u673A DSH \u5DE5\u4F5C\u53F0\u3002");
+  if (!AC) throw Error("\u5F53\u524D\u9875\u9762\u65E0\u6CD5\u64AD\u653E\u5B9E\u65F6\u8BED\u97F3\uFF0C\u8BF7\u4F7F\u7528\u672C\u673A DSH \u5DE5\u4F5C\u53F0\u6216 Chrome \u6D4F\u89C8\u5668\u3002");
+  if (!playbackOnly && !globalThis.navigator?.mediaDevices?.getUserMedia) throw Error("\u5F53\u524D\u9875\u9762\u65E0\u6CD5\u6253\u5F00\u9EA6\u514B\u98CE\uFF0C\u8BF7\u4F7F\u7528\u672C\u673A DSH \u5DE5\u4F5C\u53F0\u3002");
   const ctx = new AC({ latencyHint: "interactive" });
   let media, input, tap, gain, ended = false, muted = false;
   const playback = createPlaybackQueue(ctx, { onNotice: onPlaybackNotice });
+  const doc = globalThis.document;
+  const ensureRunning = () => {
+    if (!ended && (ctx.state === "suspended" || ctx.state === "interrupted")) ctx.resume?.().catch(() => {
+    });
+  };
+  const handleVisibility = () => {
+    if (doc?.visibilityState === "visible") ensureRunning();
+  };
+  doc?.addEventListener?.("visibilitychange", handleVisibility);
+  const play = (base64) => {
+    ensureRunning();
+    playback.enqueue(base64);
+  };
   async function close() {
     if (ended) return;
     ended = true;
     playback.dispose();
+    doc?.removeEventListener?.("visibilitychange", handleVisibility);
     for (const track of media?.getTracks() || []) {
       track.onended = null;
       track.stop();
@@ -744,6 +798,11 @@ async function openAudio({ onChunk, onLevel, onError, onPlaybackNotice }) {
     const active = ctx.resume();
     active.catch(() => {
     });
+    if (playbackOnly) {
+      await active;
+      return { close, stopPlayback: playback.stop, finishPlaybackTurn: playback.finishTurn, play, mute() {
+      }, playbackOnly: true };
+    }
     media = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
     await active;
     const packed = capturePCM(ctx.sampleRate, onChunk, onLevel);
@@ -774,7 +833,8 @@ async function openAudio({ onChunk, onLevel, onError, onPlaybackNotice }) {
       close,
       stopPlayback: playback.stop,
       finishPlaybackTurn: playback.finishTurn,
-      play: playback.enqueue,
+      play,
+      playbackOnly: false,
       mute(value) {
         if (ended) return;
         muted = !!value;
@@ -785,7 +845,12 @@ async function openAudio({ onChunk, onLevel, onError, onPlaybackNotice }) {
     };
   } catch (e) {
     await close();
-    if (e?.name === "NotAllowedError") throw Error("\u9EA6\u514B\u98CE\u6743\u9650\u672A\u5F00\u542F\u3002\u8BF7\u5728 DSH \u6216\u7CFB\u7EDF\u9690\u79C1\u8BBE\u7F6E\u4E2D\u5141\u8BB8\u8BBF\u95EE\u540E\u91CD\u8BD5\u3002");
+    if (e?.name === "NotAllowedError" || e?.name === "PermissionDeniedError") {
+      throw Error("\u9EA6\u514B\u98CE\u6743\u9650\u672A\u5F00\u542F\u3002\u82E5\u5728 Android DSH Go \u5185\u7F6E\u7F51\u9875\u4E2D\uFF0C\u5185\u7F6E\u7F51\u9875\u6682\u4E0D\u652F\u6301\u76F4\u63A5\u5F00\u9EA6\uFF1A\u53EF\u6539\u7528\u300C\u65E0\u9EA6\u6587\u5B57\u7EC3\u4E60\u300D\uFF08\u6253\u5B57\u6216\u952E\u76D8\u8BED\u97F3\u8F93\u5165 + \u542C\u5916\u6559\u8BED\u97F3\uFF09\uFF0C\u6216\u5728\u624B\u673A Chrome \u6253\u5F00\u672C\u673A\u7F51\u9875\u5730\u5740\u8FDB\u884C\u5168\u53CC\u5DE5\u8BED\u97F3\u901A\u8BDD\u3002");
+    }
+    if (e?.name === "NotFoundError" || e?.name === "DevicesNotFoundError") {
+      throw Error("\u672A\u68C0\u6D4B\u5230\u53EF\u7528\u9EA6\u514B\u98CE\u3002\u8BF7\u68C0\u67E5\u8F93\u5165\u8BBE\u5907\uFF0C\u6216\u4F7F\u7528\u300C\u65E0\u9EA6\u6587\u5B57\u7EC3\u4E60\u300D\u3002");
+    }
     throw e;
   }
 }
@@ -793,7 +858,7 @@ async function openAudio({ onChunk, onLevel, onError, onPlaybackNotice }) {
 // src/call.js
 var showFloatingCall = (insideStudio, state) => !insideStudio && (state.phase !== "idle" || Boolean(state.callError) || state.saveFailed);
 function createCall(ctx, { t, defaults, empty, dial = connect, capture = openAudio, now = () => performance.now(), page = globalThis.window } = {}) {
-  let state = { link: "pending", settings: defaults, memory: empty, phase: "idle", messages: [], responding: false, elapsed: 0, level: 0, muted: false, notice: null, saveFailed: false, callError: null, callVersion: 0 };
+  let state = { link: "pending", settings: defaults, memory: empty, phase: "idle", inputMode: "voice", messages: [], responding: false, elapsed: 0, level: 0, muted: false, notice: null, saveFailed: false, callError: null, callVersion: 0 };
   let channel, device, speech, connection, generation = 0, serial = 0, disposed = false;
   let timer, guard, noticeTimer, since = null, total = 0, lastLevel = -Infinity, mutedBeforePause = false;
   const subscribers = /* @__PURE__ */ new Set();
@@ -872,7 +937,7 @@ function createCall(ctx, { t, defaults, empty, dial = connect, capture = openAud
     release();
     stopClock();
     stopSpeech();
-    patch({ phase: "idle", responding: false, level: 0, muted: false });
+    patch({ phase: "idle", inputMode: "voice", responding: false, level: 0, muted: false });
   }
   function event(ev) {
     switch (ev?.type) {
@@ -971,7 +1036,7 @@ function createCall(ctx, { t, defaults, empty, dial = connect, capture = openAud
     });
     return connection;
   }
-  async function start({ topic, context = "" } = {}) {
+  async function start({ topic, context = "", playbackOnly = false } = {}) {
     if (disposed || state.phase !== "idle" || state.link !== "ok" || !state.settings.hasKey) return;
     const ticket = ++serial;
     const current = () => !disposed && ticket === serial;
@@ -980,7 +1045,7 @@ function createCall(ctx, { t, defaults, empty, dial = connect, capture = openAud
     mutedBeforePause = false;
     stopSpeech();
     notify(null);
-    patch({ phase: "permission", messages: [], responding: false, elapsed: 0, muted: false, level: 0, callError: null, callVersion: state.callVersion + 1 });
+    patch({ phase: playbackOnly ? "connecting" : "permission", inputMode: playbackOnly ? "text" : "voice", messages: [], responding: false, elapsed: 0, muted: false, level: 0, callError: null, callVersion: state.callVersion + 1 });
     const fault = (error) => {
       if (!current()) return;
       finishLocal();
@@ -1006,7 +1071,7 @@ function createCall(ctx, { t, defaults, empty, dial = connect, capture = openAud
         if (!current() || state.phase !== "live") return;
         const text = { backlog: "\u8FD9\u6761\u56DE\u590D\u7684\u97F3\u9891\u8FC7\u957F\uFF0C\u8D85\u51FA\u7F13\u51B2\u7684\u90E8\u5206\u8BF7\u770B\u5B57\u5E55\u3002\u901A\u8BDD\u53EF\u7EE7\u7EED\u3002", device: "\u6682\u65F6\u65E0\u6CD5\u64AD\u653E\u8FD9\u6761\u56DE\u590D\uFF0C\u8BF7\u770B\u5B57\u5E55\u3002\u901A\u8BDD\u53EF\u7EE7\u7EED\u3002", chunk: "\u6709\u4E00\u5C0F\u6BB5\u97F3\u9891\u672A\u80FD\u64AD\u653E\uFF0C\u8BF7\u770B\u5B57\u5E55\u3002\u901A\u8BDD\u53EF\u7EE7\u7EED\u3002" }[reason];
         if (text) notify(t(text));
-      } });
+      }, playbackOnly: Boolean(playbackOnly) });
       if (!current()) {
         await candidate.close();
         return;
@@ -1059,7 +1124,7 @@ function createCall(ctx, { t, defaults, empty, dial = connect, capture = openAud
     }
   }
   function mute() {
-    if (state.phase !== "live" || !device) return;
+    if (state.phase !== "live" || !device || state.inputMode === "text") return;
     const muted = !state.muted;
     try {
       device.mute(muted);
@@ -1111,7 +1176,7 @@ function createCall(ctx, { t, defaults, empty, dial = connect, capture = openAud
   }
   function speak(text) {
     const synth = globalThis.speechSynthesis;
-    if (!synth || !globalThis.SpeechSynthesisUtterance) {
+    if (!synth || typeof synth.speak !== "function" || !globalThis.SpeechSynthesisUtterance) {
       notify(t("\u7CFB\u7EDF\u6717\u8BFB\u4E0D\u53EF\u7528\u3002"), true);
       return;
     }
@@ -1174,7 +1239,7 @@ function createCall(ctx, { t, defaults, empty, dial = connect, capture = openAud
 }
 
 // src/floating.css
-var floating_default = ".es-float {\n  --es-float-panel: var(--dsw-alias-bg-overlay);\n  --es-float-fill: var(--dsw-alias-bg-layer-2);\n  --es-float-text: var(--dsw-alias-label-primary);\n  --es-float-sub: var(--dsw-alias-label-secondary);\n  --es-float-border: var(--dsw-alias-border-l1);\n  --es-float-brand: var(--dsw-alias-brand-primary);\n  --es-float-tint: color-mix(in srgb,var(--es-float-brand) 12%,var(--es-float-panel));\n  --es-float-danger: var(--dsw-alias-state-error-primary);\n  --es-float-gap: 16px;\n  position:fixed;\n  inset-inline-end:max(var(--es-float-gap),env(safe-area-inset-right));\n  inset-block-end:max(var(--es-float-gap),env(safe-area-inset-bottom));\n  width:var(--es-float-width,380px);\n  height:var(--es-float-height,320px);\n  max-width:min(900px,calc(100vw - max(var(--es-float-gap),env(safe-area-inset-right)) - max(var(--es-float-gap),env(safe-area-inset-left))));\n  max-height:min(900px,calc(100dvh - max(36px,env(safe-area-inset-top),var(--dsh-frame-top-clearance,0px)) - max(var(--es-float-gap),env(safe-area-inset-bottom))));\n  z-index:5;\n  pointer-events:auto;\n  display:flex;\n  flex-direction:column;\n  border:1px solid var(--es-float-border);\n  border-radius:16px;\n  background:var(--es-float-panel);\n  box-shadow:0 10px 32px color-mix(in srgb,var(--es-float-text) 15%,transparent);\n  color:var(--es-float-text);\n  font-size:13px;\n  line-height:1.45;\n  overflow:auto;\n  overscroll-behavior:contain;\n  container:es-floating / inline-size;\n}\n.es-float,.es-float * {box-sizing:border-box;}\n.es-float h2,.es-float p {margin:0;}\n.es-float .es-float-header {display:flex;flex:none;align-items:center;gap:5px;padding:12px 10px 9px 26px;}\n.es-float .es-float-mark {display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:var(--es-float-tint);color:var(--es-float-text);}\n.es-float .es-float-title {min-width:0;flex:1;}\n.es-float .es-float-title h2 {font-size:13px;line-height:1.4;font-weight:640;overflow-wrap:anywhere;}\n.es-float .es-float-state {display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px;color:var(--es-float-sub);}\n.es-float .es-float-state-dot {width:6px;height:6px;border-radius:50%;flex:none;background:var(--dsw-alias-state-idle-primary);}\n.es-float .es-float-state-dot.es-float-mic-on {background:var(--dsw-alias-state-success-primary);}\n.es-float .es-float-state-dot.es-float-paused {background:var(--dsw-alias-state-warn-primary);}\n.es-float .es-float-time {font-variant-numeric:tabular-nums;}\n.es-float .es-float-captions {flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-block:1px solid var(--es-float-border);padding:8px 11px;scrollbar-width:thin;}\n.es-float .es-float-captions[hidden] {display:none;}\n.es-float .es-float-captions:focus-visible {outline:2px solid var(--es-float-brand);outline-offset:-2px;}\n.es-float .es-float-empty {color:var(--es-float-sub);font-size:12px;}\n.es-float .es-float-caption {display:flex;align-items:flex-start;flex-direction:column;gap:2px;}\n.es-float .es-float-caption + .es-float-caption {margin-top:7px;}\n.es-float .es-float-caption-self {align-items:flex-end;}\n.es-float .es-float-speaker {color:var(--es-float-sub);font-size:11px;}\n.es-float .es-float-caption p {max-width:94%;padding:5px 8px;border-radius:9px 9px 9px 3px;background:var(--es-float-fill);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;}\n.es-float .es-float-caption-self p {border-radius:9px 9px 3px 9px;background:var(--es-float-tint);}\n.es-float .es-float-speaking {flex:none;padding:5px 12px 0;color:var(--es-float-sub);font-size:11px;}\n.es-float .es-float-error {flex:none;margin:0 12px 10px;padding:6px 8px;border:1px solid color-mix(in srgb,var(--es-float-danger) 30%,var(--es-float-border));border-radius:8px;overflow-wrap:anywhere;}\n.es-float .es-float-actions {flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:8px 10px 10px;}\n.es-float .es-float-actions:empty {display:none;}\n.es-float .es-float-actions button {width:100%;min-width:0;min-height:34px;overflow-wrap:anywhere;}\n.es-float button {font:inherit;font-size:11px;line-height:1.2;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:5px 7px;min-height:30px;background:none;border:1px solid var(--es-float-border);border-radius:7px;cursor:pointer;touch-action:manipulation;}\n.es-float button:hover:not(:disabled) {background:var(--es-float-fill);}\n.es-float button:focus-visible {outline:2px solid var(--es-float-brand);outline-offset:2px;}\n.es-float button:disabled {opacity:.58;cursor:default;}\n.es-float button svg {flex:none;}\n.es-float button.es-float-icon {min-width:30px;flex:none;border-color:transparent;}\n.es-float button.es-float-end {border-color:color-mix(in srgb,var(--es-float-danger) 40%,var(--es-float-border));}\n.es-float button.es-float-return {background:var(--es-float-tint);}\n.es-float button.es-float-resize {position:absolute;top:2px;left:2px;width:24px;height:24px;min-height:0;padding:0;border:0;color:var(--es-float-sub);cursor:nwse-resize;touch-action:none;}\n.es-float.es-float-resizing,.es-float.es-float-resizing * {cursor:nwse-resize;user-select:none;-webkit-user-select:none;}\n.es-float .es-float-sr {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}\n.es-float.es-float-compact {width:320px;height:auto;border-radius:14px;}\n.es-float.es-float-compact .es-float-header {padding:8px 10px 6px;}\n.es-float.es-float-compact .es-float-actions {padding-top:0;}\n@media (max-width:440px) {\n  .es-float {--es-float-gap:10px;}\n}\n@container es-floating (max-width:335px) {\n  .es-float .es-float-actions {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));}\n  .es-float .es-float-actions button:last-child:nth-child(odd) {grid-column:1 / -1;}\n}\n@container es-floating (max-width:255px) {\n  .es-float .es-float-mark {display:none;}\n}\n@container es-floating (max-width:195px) {\n  .es-float .es-float-actions {grid-template-columns:minmax(0,1fr);}\n}\n";
+var floating_default = ".es-float {\n  --es-float-panel: var(--dsw-alias-bg-overlay);\n  --es-float-fill: var(--dsw-alias-bg-layer-2);\n  --es-float-text: var(--dsw-alias-label-primary);\n  --es-float-sub: var(--dsw-alias-label-secondary);\n  --es-float-border: var(--dsw-alias-border-l1);\n  --es-float-brand: var(--dsw-alias-brand-primary);\n  --es-float-tint: color-mix(in srgb,var(--es-float-brand) 12%,var(--es-float-panel));\n  --es-float-danger: var(--dsw-alias-state-error-primary);\n  --es-float-gap: 16px;\n  position:fixed;\n  inset-inline-end:max(var(--es-float-gap),env(safe-area-inset-right));\n  inset-block-end:calc(max(var(--es-float-gap),env(safe-area-inset-bottom)) + var(--dsh-go-island-bottom,0px));\n  width:var(--es-float-width,380px);\n  height:var(--es-float-height,320px);\n  max-width:min(900px,calc(100vw - max(var(--es-float-gap),env(safe-area-inset-right)) - max(var(--es-float-gap),env(safe-area-inset-left))));\n  max-height:min(900px,calc(100dvh - max(36px,env(safe-area-inset-top),var(--dsh-frame-top-clearance,0px)) - var(--dsh-go-island-top,0px) - max(var(--es-float-gap),env(safe-area-inset-bottom)) - var(--dsh-go-island-bottom,0px)));\n  z-index:5;\n  pointer-events:auto;\n  display:flex;\n  flex-direction:column;\n  border:1px solid var(--es-float-border);\n  border-radius:16px;\n  background:var(--es-float-panel);\n  box-shadow:0 10px 32px color-mix(in srgb,var(--es-float-text) 15%,transparent);\n  color:var(--es-float-text);\n  font-size:13px;\n  line-height:1.45;\n  overflow:auto;\n  overscroll-behavior:contain;\n  container:es-floating / inline-size;\n}\n.es-float,.es-float * {box-sizing:border-box;}\n.es-float h2,.es-float p {margin:0;}\n.es-float .es-float-header {display:flex;flex:none;align-items:center;gap:5px;padding:12px 10px 9px 26px;}\n.es-float .es-float-mark {display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:var(--es-float-tint);color:var(--es-float-text);}\n.es-float .es-float-title {min-width:0;flex:1;}\n.es-float .es-float-title h2 {font-size:13px;line-height:1.4;font-weight:640;overflow-wrap:anywhere;}\n.es-float .es-float-state {display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px;color:var(--es-float-sub);}\n.es-float .es-float-state-dot {width:6px;height:6px;border-radius:50%;flex:none;background:var(--dsw-alias-state-idle-primary);}\n.es-float .es-float-state-dot.es-float-mic-on {background:var(--dsw-alias-state-success-primary);}\n.es-float .es-float-state-dot.es-float-paused {background:var(--dsw-alias-state-warn-primary);}\n.es-float .es-float-time {font-variant-numeric:tabular-nums;}\n.es-float .es-float-captions {flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-block:1px solid var(--es-float-border);padding:8px 11px;scrollbar-width:thin;}\n.es-float .es-float-captions[hidden] {display:none;}\n.es-float .es-float-captions:focus-visible {outline:2px solid var(--es-float-brand);outline-offset:-2px;}\n.es-float .es-float-empty {color:var(--es-float-sub);font-size:12px;}\n.es-float .es-float-caption {display:flex;align-items:flex-start;flex-direction:column;gap:2px;}\n.es-float .es-float-caption + .es-float-caption {margin-top:7px;}\n.es-float .es-float-caption-self {align-items:flex-end;}\n.es-float .es-float-speaker {color:var(--es-float-sub);font-size:11px;}\n.es-float .es-float-caption p {max-width:94%;padding:5px 8px;border-radius:9px 9px 9px 3px;background:var(--es-float-fill);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;}\n.es-float .es-float-caption-self p {border-radius:9px 9px 3px 9px;background:var(--es-float-tint);}\n.es-float .es-float-speaking {flex:none;padding:5px 12px 0;color:var(--es-float-sub);font-size:11px;}\n.es-float .es-float-error {flex:none;margin:0 12px 10px;padding:6px 8px;border:1px solid color-mix(in srgb,var(--es-float-danger) 30%,var(--es-float-border));border-radius:8px;overflow-wrap:anywhere;}\n.es-float .es-float-actions {flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:8px 10px 10px;}\n.es-float .es-float-actions:empty {display:none;}\n.es-float .es-float-actions button {width:100%;min-width:0;min-height:34px;overflow-wrap:anywhere;}\n.es-float button {font:inherit;font-size:11px;line-height:1.2;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:5px 7px;min-height:30px;background:none;border:1px solid var(--es-float-border);border-radius:7px;cursor:pointer;touch-action:manipulation;}\n.es-float button:hover:not(:disabled) {background:var(--es-float-fill);}\n.es-float button:focus-visible {outline:2px solid var(--es-float-brand);outline-offset:2px;}\n.es-float button:disabled {opacity:.58;cursor:default;}\n.es-float button svg {flex:none;}\n.es-float button.es-float-icon {min-width:30px;flex:none;border-color:transparent;}\n.es-float button.es-float-end {border-color:color-mix(in srgb,var(--es-float-danger) 40%,var(--es-float-border));}\n.es-float button.es-float-return {background:var(--es-float-tint);}\n.es-float button.es-float-resize {position:absolute;top:2px;left:2px;width:24px;height:24px;min-height:0;padding:0;border:0;color:var(--es-float-sub);cursor:nwse-resize;touch-action:none;}\n.es-float.es-float-resizing,.es-float.es-float-resizing * {cursor:nwse-resize;user-select:none;-webkit-user-select:none;}\n.es-float .es-float-sr {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}\n.es-float.es-float-compact {width:320px;height:auto;border-radius:14px;}\n.es-float.es-float-compact .es-float-header {padding:8px 10px 6px;}\n.es-float.es-float-compact .es-float-actions {padding-top:0;}\n@media (max-width:600px), (pointer:coarse) {\n  .es-float button.es-float-resize {display:none;}\n  .es-float .es-float-header {padding:10px 10px 8px 12px;}\n  .es-float button {min-height:40px;font-size:12px;padding:6px 9px;}\n  .es-float button.es-float-icon {min-width:38px;min-height:38px;}\n  .es-float .es-float-actions button {min-height:42px;}\n}\n@media (max-width:480px) {\n  .es-float {--es-float-gap:10px;}\n  .es-float.es-float-compact {width:min(380px,calc(100vw - 20px));}\n  .es-float:not(.es-float-compact) {width:calc(100vw - 20px);height:min(var(--es-float-height,320px),54dvh);}\n}\n@container es-floating (max-width:335px) {\n  .es-float .es-float-actions {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));}\n  .es-float .es-float-actions button:last-child:nth-child(odd) {grid-column:1 / -1;}\n}\n@container es-floating (max-width:255px) {\n  .es-float .es-float-mark {display:none;}\n}\n@container es-floating (max-width:195px) {\n  .es-float .es-float-actions {grid-template-columns:minmax(0,1fr);}\n}\n";
 
 // src/floating-size.js
 var KEY = "dsh.english-studio.float-size.v1";
@@ -1240,8 +1305,9 @@ function makeFloating(React, t) {
   function Button({ icon, children, ...props }) {
     return /* @__PURE__ */ React.createElement("button", { type: "button", ...props }, /* @__PURE__ */ React.createElement(Icon, { name: icon }), children);
   }
-  return function Floating({ phase, muted, messages = [], elapsed, responding, onMute, onPause, onResume, onEnd, onReturn, error, notice, onRetry, onDismiss }) {
-    const [minimized, setMinimized] = useState(false);
+  const preferCompact = () => Boolean(globalThis.window?.matchMedia?.("(max-width: 600px), (pointer: coarse)")?.matches);
+  return function Floating({ phase, inputMode = "voice", muted, messages = [], elapsed, responding, onMute, onPause, onResume, onEnd, onReturn, error, notice, onRetry, onDismiss }) {
+    const [minimized, setMinimized] = useState(preferCompact);
     const [size, setSize] = useState(loadFloatSize);
     const [resizing, setResizing] = useState(false);
     const panel = useRef(null), drag = useRef(null), sizeRef = useRef(size);
@@ -1256,7 +1322,8 @@ function makeFloating(React, t) {
     const pending = phase === "permission" || phase === "connecting";
     const errorText = typeof error === "string" ? error : error?.text || error?.message || "";
     const compact = minimized && !errorText && !onRetry;
-    const micOpen = live && !muted;
+    const textOnly = inputMode === "text";
+    const micOpen = live && !textOnly && !muted;
     const status = t(phaseLabels[phase] || phaseLabels.idle);
     const visible = messages.filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.text === "string" && m.text.trim()).slice(-24);
     useLayoutEffect(() => {
@@ -1324,9 +1391,9 @@ function makeFloating(React, t) {
       e.preventDefault();
       applySize(resizeFloatFromCorner(bounds, ...delta, bounds.available), true);
     }
-    return /* @__PURE__ */ React.createElement("section", { ref: panel, className: "es-float" + (compact ? " es-float-compact" : "") + (resizing ? " es-float-resizing" : ""), "aria-labelledby": titleId, style: { "--es-float-width": `${size.width}px`, "--es-float-height": `${size.height}px` } }, /* @__PURE__ */ React.createElement("style", null, floating_default), !compact && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { id: resizeHelpId, className: "es-float-sr" }, t("\u62D6\u52A8\u5DE6\u4E0A\u89D2\u6216\u6309\u65B9\u5411\u952E\u8C03\u6574\u5BBD\u9AD8\uFF0C\u6309\u56DE\u8F66\u6062\u590D\u9ED8\u8BA4\u5C3A\u5BF8\u3002")), /* @__PURE__ */ React.createElement(Button, { className: "es-float-resize", icon: "resize", title: t("\u62D6\u52A8\u8C03\u6574\u5927\u5C0F"), "aria-label": t("\u8C03\u6574\u60AC\u6D6E\u7A97\u5927\u5C0F"), "aria-describedby": resizeHelpId, onPointerDown: beginResize, onPointerMove: moveResize, onPointerUp: finishResize, onPointerCancel: finishResize, onLostPointerCapture: finishResize, onKeyDown: resizeKeys, onClick: (e) => {
+    return /* @__PURE__ */ React.createElement("section", { ref: panel, "data-dsh-adapt": "off", className: "es-float" + (compact ? " es-float-compact" : "") + (resizing ? " es-float-resizing" : ""), "aria-labelledby": titleId, style: { "--es-float-width": `${size.width}px`, "--es-float-height": `${size.height}px` } }, /* @__PURE__ */ React.createElement("style", null, floating_default), !compact && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { id: resizeHelpId, className: "es-float-sr" }, t("\u62D6\u52A8\u5DE6\u4E0A\u89D2\u6216\u6309\u65B9\u5411\u952E\u8C03\u6574\u5BBD\u9AD8\uFF0C\u6309\u56DE\u8F66\u6062\u590D\u9ED8\u8BA4\u5C3A\u5BF8\u3002")), /* @__PURE__ */ React.createElement(Button, { className: "es-float-resize", icon: "resize", title: t("\u62D6\u52A8\u8C03\u6574\u5927\u5C0F"), "aria-label": t("\u8C03\u6574\u60AC\u6D6E\u7A97\u5927\u5C0F"), "aria-describedby": resizeHelpId, onPointerDown: beginResize, onPointerMove: moveResize, onPointerUp: finishResize, onPointerCancel: finishResize, onLostPointerCapture: finishResize, onKeyDown: resizeKeys, onClick: (e) => {
       if (e.detail === 0) applySize(DEFAULT_FLOAT_SIZE, true);
-    } })), /* @__PURE__ */ React.createElement("header", { className: "es-float-header" }, /* @__PURE__ */ React.createElement("span", { className: "es-float-mark" }, /* @__PURE__ */ React.createElement(Icon, { name: "headphones", size: 18 })), /* @__PURE__ */ React.createElement("div", { className: "es-float-title" }, /* @__PURE__ */ React.createElement("h2", { id: titleId }, t("\u5B9E\u65F6\u8BED\u97F3\u7EC3\u4E60")), /* @__PURE__ */ React.createElement("div", { className: "es-float-state" }, /* @__PURE__ */ React.createElement("span", { className: "es-float-state-dot" + (micOpen ? " es-float-mic-on" : paused ? " es-float-paused" : ""), "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("span", { role: "status" }, status, live && ` \xB7 ${t(micOpen ? "\u9EA6\u514B\u98CE\u5F00\u542F" : "\u9EA6\u514B\u98CE\u5DF2\u9759\u97F3")}`), (live || paused || finishing) && /* @__PURE__ */ React.createElement("span", { className: "es-float-time" }, formatTime(elapsed)))), /* @__PURE__ */ React.createElement(Button, { className: "es-float-icon es-float-return", icon: "back", title: t("\u56DE\u5230\u82F1\u8BED\u5DE5\u4F5C\u53F0"), "aria-label": t("\u56DE\u5230\u82F1\u8BED\u5DE5\u4F5C\u53F0"), onClick: onReturn }), !errorText && !onRetry && /* @__PURE__ */ React.createElement(Button, { className: "es-float-icon", icon: compact ? "maximize" : "minimize", title: t(compact ? "\u5C55\u5F00\u5B57\u5E55" : "\u6536\u8D77\u5B57\u5E55"), "aria-label": t(compact ? "\u5C55\u5F00\u5B57\u5E55" : "\u6536\u8D77\u5B57\u5E55"), "aria-expanded": !compact, "aria-controls": captionsId, onClick: () => {
+    } })), /* @__PURE__ */ React.createElement("header", { className: "es-float-header" }, /* @__PURE__ */ React.createElement("span", { className: "es-float-mark" }, /* @__PURE__ */ React.createElement(Icon, { name: "headphones", size: 18 })), /* @__PURE__ */ React.createElement("div", { className: "es-float-title" }, /* @__PURE__ */ React.createElement("h2", { id: titleId }, t("\u5B9E\u65F6\u8BED\u97F3\u7EC3\u4E60")), /* @__PURE__ */ React.createElement("div", { className: "es-float-state" }, /* @__PURE__ */ React.createElement("span", { className: "es-float-state-dot" + (micOpen ? " es-float-mic-on" : paused ? " es-float-paused" : ""), "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("span", { role: "status" }, status, live && ` \xB7 ${t(textOnly ? "\u65E0\u9EA6\u6A21\u5F0F" : micOpen ? "\u9EA6\u514B\u98CE\u5F00\u542F" : "\u9EA6\u514B\u98CE\u5DF2\u9759\u97F3")}`), (live || paused || finishing) && /* @__PURE__ */ React.createElement("span", { className: "es-float-time" }, formatTime(elapsed)))), /* @__PURE__ */ React.createElement(Button, { className: "es-float-icon es-float-return", icon: "back", title: t("\u56DE\u5230\u82F1\u8BED\u5DE5\u4F5C\u53F0"), "aria-label": t("\u56DE\u5230\u82F1\u8BED\u5DE5\u4F5C\u53F0"), onClick: onReturn }), !errorText && !onRetry && /* @__PURE__ */ React.createElement(Button, { className: "es-float-icon", icon: compact ? "maximize" : "minimize", title: t(compact ? "\u5C55\u5F00\u5B57\u5E55" : "\u6536\u8D77\u5B57\u5E55"), "aria-label": t(compact ? "\u5C55\u5F00\u5B57\u5E55" : "\u6536\u8D77\u5B57\u5E55"), "aria-expanded": !compact, "aria-controls": captionsId, onClick: () => {
       if (compact) follow.current = true;
       setMinimized(!compact);
     } }), phase === "idle" && errorText && !onRetry && /* @__PURE__ */ React.createElement(Button, { className: "es-float-icon", icon: "close", title: t("\u5173\u95ED"), "aria-label": t("\u5173\u95ED"), onClick: onDismiss })), errorText && /* @__PURE__ */ React.createElement("p", { className: "es-float-error", role: "alert" }, errorText), !errorText && notice && /* @__PURE__ */ React.createElement("p", { className: "es-float-speaking", role: "status" }, notice), /* @__PURE__ */ React.createElement("div", { id: captionsId, className: "es-float-captions", hidden: compact, ref: log, role: "region", "aria-label": t("\u5B9E\u65F6\u5B57\u5E55"), tabIndex: 0, onScroll: (e) => {
@@ -1335,8 +1402,101 @@ function makeFloating(React, t) {
     } }, !visible.length ? /* @__PURE__ */ React.createElement("p", { className: "es-float-empty" }, t(live ? "\u6B63\u5728\u7B49\u5F85\u7B2C\u4E00\u53E5\u2026" : phase === "idle" ? "\u6CA1\u6709\u5B57\u5E55" : phaseLabels[phase] || "\u6CA1\u6709\u5B57\u5E55")) : visible.map((m, i) => {
       const self = m.role === "user";
       return /* @__PURE__ */ React.createElement("div", { className: "es-float-caption" + (self ? " es-float-caption-self" : ""), key: m.id ?? i }, /* @__PURE__ */ React.createElement("span", { className: "es-float-speaker" }, t(self ? "\u4F60" : "\u5BF9\u8BDD\u4F19\u4F34"), m.final === false && ` \xB7 ${t("\u8F6C\u5199\u4E2D")}`), /* @__PURE__ */ React.createElement("p", null, m.text));
-    })), !compact && live && responding && /* @__PURE__ */ React.createElement("p", { className: "es-float-speaking" }, t("\u6B63\u5728\u63A5\u6536\u56DE\u590D")), /* @__PURE__ */ React.createElement("footer", { className: "es-float-actions", "aria-label": t("\u901A\u8BDD\u63A7\u5236") }, live && /* @__PURE__ */ React.createElement(Button, { icon: muted ? "mute" : "mic", "aria-pressed": muted, onClick: onMute }, t(muted ? "\u5F00\u542F\u9EA6\u514B\u98CE" : "\u9759\u97F3")), (live || paused) && /* @__PURE__ */ React.createElement(Button, { icon: paused ? "play" : "pause", onClick: paused ? onResume : onPause }, t(paused ? "\u7EE7\u7EED\u7EC3\u4E60" : "\u6682\u505C")), onRetry && /* @__PURE__ */ React.createElement(Button, { icon: "back", onClick: onRetry }, t("\u91CD\u8BD5\u4FDD\u5B58\u5B57\u5E55")), (live || paused || pending || finishing) && /* @__PURE__ */ React.createElement(Button, { className: "es-float-end", icon: "stop", onClick: onEnd, disabled: finishing }, t(finishing ? "\u6B63\u5728\u7ED3\u675F" : pending ? "\u53D6\u6D88\u8FDE\u63A5" : "\u7ED3\u675F\u5E76\u4FDD\u5B58"))));
+    })), !compact && live && responding && /* @__PURE__ */ React.createElement("p", { className: "es-float-speaking" }, t("\u6B63\u5728\u63A5\u6536\u56DE\u590D")), /* @__PURE__ */ React.createElement("footer", { className: "es-float-actions", "aria-label": t("\u901A\u8BDD\u63A7\u5236") }, live && !textOnly && /* @__PURE__ */ React.createElement(Button, { icon: muted ? "mute" : "mic", "aria-pressed": muted, onClick: onMute }, t(muted ? "\u5F00\u542F\u9EA6\u514B\u98CE" : "\u9759\u97F3")), (live || paused) && /* @__PURE__ */ React.createElement(Button, { icon: paused ? "play" : "pause", onClick: paused ? onResume : onPause }, t(paused ? "\u7EE7\u7EED\u7EC3\u4E60" : "\u6682\u505C")), onRetry && /* @__PURE__ */ React.createElement(Button, { icon: "back", onClick: onRetry }, t("\u91CD\u8BD5\u4FDD\u5B58\u5B57\u5E55")), (live || paused || pending || finishing) && /* @__PURE__ */ React.createElement(Button, { className: "es-float-end", icon: "stop", onClick: onEnd, disabled: finishing }, t(finishing ? "\u6B63\u5728\u7ED3\u675F" : pending ? "\u53D6\u6D88\u8FDE\u63A5" : "\u7ED3\u675F\u5E76\u4FDD\u5B58"))));
   };
+}
+
+// src/phrase.js
+var WORDS_PATTERN = /([A-Za-z]+(?:[’'-][A-Za-z]+)*)/g;
+var WORD_PATTERN = /^[A-Za-z]+(?:[’'-][A-Za-z]+)*$/;
+var JOIN_PATTERN = /^[ \t‐‑-]+$/;
+var MAX_PHRASE_WORDS = 6;
+var MAX_PHRASE_CHARS = 100;
+var normWord = (s) => String(s || "").normalize("NFKC").replace(/[‘’]/g, "'").replace(/[‐‑]/g, "-").trim().toLowerCase();
+function tokenizeSentence(text) {
+  const parts = String(text || "").split(WORDS_PATTERN);
+  const words = [];
+  const partToWord = /* @__PURE__ */ new Map();
+  for (let i = 0; i < parts.length; i++) {
+    if (WORD_PATTERN.test(parts[i])) {
+      partToWord.set(i, words.length);
+      words.push({ index: words.length, partIndex: i, text: parts[i] });
+    }
+  }
+  return { parts, words, partToWord };
+}
+function validRange(words, range) {
+  return Boolean(
+    range && Number.isInteger(range.start) && Number.isInteger(range.end) && range.start >= 0 && range.end >= range.start && range.end < words.length
+  );
+}
+function phraseFromRange(text, range) {
+  const { words } = tokenizeSentence(text);
+  if (!validRange(words, range)) return "";
+  const phrase = words.slice(range.start, range.end + 1).map((w) => w.text).join(" ");
+  return phrase.length <= MAX_PHRASE_CHARS ? phrase : "";
+}
+function expansionOptions(text, range) {
+  const empty = { canPrev: false, canNext: false, prevWord: "", nextWord: "", canReset: false };
+  const { parts, words } = tokenizeSentence(text);
+  if (!validRange(words, range)) return empty;
+  const count = range.end - range.start + 1;
+  let canPrev = false, prevWord = "";
+  if (count < MAX_PHRASE_WORDS && range.start > 0) {
+    const sep = parts[words[range.start - 1].partIndex + 1] || "";
+    if (JOIN_PATTERN.test(sep)) {
+      const candidate = words.slice(range.start - 1, range.end + 1).map((w) => w.text).join(" ");
+      if (candidate.length <= MAX_PHRASE_CHARS) {
+        canPrev = true;
+        prevWord = words[range.start - 1].text;
+      }
+    }
+  }
+  let canNext = false, nextWord = "";
+  if (count < MAX_PHRASE_WORDS && range.end + 1 < words.length) {
+    const sep = parts[words[range.end].partIndex + 1] || "";
+    if (JOIN_PATTERN.test(sep)) {
+      const candidate = words.slice(range.start, range.end + 2).map((w) => w.text).join(" ");
+      if (candidate.length <= MAX_PHRASE_CHARS) {
+        canNext = true;
+        nextWord = words[range.end + 1].text;
+      }
+    }
+  }
+  const canReset = Number.isInteger(range.originStart) && Number.isInteger(range.originEnd) && (range.start !== range.originStart || range.end !== range.originEnd);
+  return { canPrev, canNext, prevWord, nextWord, canReset };
+}
+function expandRange(text, range, direction) {
+  const opts = expansionOptions(text, range);
+  let next;
+  if (direction === "prev" && opts.canPrev) {
+    next = { ...range, start: range.start - 1 };
+  } else if (direction === "next" && opts.canNext) {
+    next = { ...range, end: range.end + 1 };
+  } else if (direction === "reset" && opts.canReset) {
+    next = { ...range, start: range.originStart, end: range.originEnd };
+  } else {
+    return null;
+  }
+  const phrase = phraseFromRange(text, next);
+  return phrase ? { range: next, phrase } : null;
+}
+function findRangeForPhrase(text, phrase) {
+  const target = normWord(phrase).split(/\s+/).filter(Boolean);
+  if (!target.length || target.length > MAX_PHRASE_WORDS) return null;
+  const { words } = tokenizeSentence(text);
+  if (target.length > words.length) return null;
+  for (let i = 0; i <= words.length - target.length; i++) {
+    let match = true;
+    for (let j = 0; j < target.length; j++) {
+      if (normWord(words[i + j].text) !== target[j]) {
+        match = false;
+        break;
+      }
+    }
+    if (match) return { start: i, end: i + target.length - 1, originStart: i, originEnd: i + target.length - 1 };
+  }
+  return null;
 }
 
 // src/ui.jsx
@@ -1357,8 +1517,6 @@ var sourceHref = (value) => {
   }
 };
 var EMPTY = { profile: { level: "", goal: "", notes: "", share: false }, words: [], sessions: [] };
-var wordsPattern = /([A-Za-z]+(?:[’'-][A-Za-z]+)*)/g;
-var wordPattern = /^[A-Za-z]+(?:[’'-][A-Za-z]+)*$/;
 var clock = (n) => `${Math.floor(Math.max(0, n) / 60)}:${String(Math.floor(Math.max(0, n) % 60)).padStart(2, "0")}`;
 var describe = (e) => String(e?.message || e || "").slice(0, 900);
 var copy = {
@@ -1584,7 +1742,18 @@ var copy = {
   "\u6682\u505C": "Pause",
   "\u7EE7\u7EED\u7EC3\u4E60": "Resume practice",
   "\u5DF2\u6682\u505C\uFF1A\u9EA6\u514B\u98CE\u3001\u64AD\u653E\u4E0E\u8BA1\u65F6\u5DF2\u505C\u6B62\uFF0C\u8BDD\u9898\u4E0A\u4E0B\u6587\u4FDD\u7559\u4E2D\u3002\u70B9\u300C\u7EE7\u7EED\u7EC3\u4E60\u300D\u63A5\u7740\u521A\u624D\u7684\u8BDD\u9898\u804A\u3002": "Paused: microphone, playback and timer are stopped while conversation context is kept. Choose Resume to continue where you left off.",
-  "\u5DF2\u6682\u505C\uFF0C\u70B9\u51FB\u300C\u7EE7\u7EED\u300D\u6062\u590D\u5BF9\u8BDD\u2026": "Paused. Choose Resume to continue\u2026"
+  "\u5DF2\u6682\u505C\uFF0C\u70B9\u51FB\u300C\u7EE7\u7EED\u300D\u6062\u590D\u5BF9\u8BDD\u2026": "Paused. Choose Resume to continue\u2026",
+  "\u65E0\u9EA6\u6587\u5B57\u7EC3\u4E60": "Listen & type",
+  "\u65E0\u9EA6\u6A21\u5F0F": "Listen & type",
+  "\u6539\u7528\u65E0\u9EA6\u6587\u5B57\u7EC3\u4E60": "Try Listen & type",
+  "\u65E0\u9EA6\u6A21\u5F0F\uFF1A\u5916\u6559\u7167\u5E38\u8BED\u97F3\u56DE\u590D\uFF0C\u8BF7\u5728\u4E0B\u65B9\u6253\u5B57\u6216\u7528\u624B\u673A\u952E\u76D8\u8BED\u97F3\u8F93\u5165\u3002": "Listen & type: your partner speaks aloud; reply below by typing or using keyboard dictation.",
+  "\u8F93\u5165\u6587\u5B57": "Type",
+  "\u6536\u8D77\u952E\u76D8": "Hide input",
+  "\u91CD\u7F6E\u9009\u8BCD": "Reset",
+  "\u52A0\u524D\u8BCD": "Add previous word",
+  "\u52A0\u540E\u8BCD": "Add next word",
+  "\u70B9\u8BCD\u67E5\u91CA\u4E49\uFF0C\u5E95\u90E8\u53EF\u4E00\u952E\u6269\u6210\u77ED\u8BED": "Tap a word to look up, then expand into a phrase",
+  "\u5EFA\u8BAE\u4F69\u6234\u8033\u673A\uFF0C\u53EF\u51CF\u5C11\u5916\u653E\u56DE\u58F0\u3002": "Headphones recommended to reduce speaker echo."
 };
 var ids = Object.fromEntries(Object.keys(copy).map((s, i) => [s, `page_${i}`]));
 var D = {
@@ -1614,7 +1783,8 @@ var D = {
   headphones: "M3 14v-3a9 9 0 0 1 18 0v3 M3 12h4v8H4a1 1 0 0 1-1-1z M21 12h-4v8h3a1 1 0 0 0 1-1z",
   plus: "M12 5v14M5 12h14",
   pause: "M8.5 5.5v13m7-13v13",
-  play: "M8 5.5 19 12 8 18.5z"
+  play: "M8 5.5 19 12 8 18.5z",
+  keyboard: "M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"
 };
 function makeStudio(React, ctx, panelId) {
   const { useState, useRef, useEffect, useLayoutEffect, useSyncExternalStore } = React;
@@ -1632,7 +1802,7 @@ function makeStudio(React, ctx, panelId) {
     const state = useSyncExternalStore(call.subscribe, call.getSnapshot);
     useSyncExternalStore(subscribeLocale, localeSnapshot);
     if (!showFloatingCall(visible, state)) return null;
-    return /* @__PURE__ */ React.createElement(Floating, { key: state.callVersion, phase: state.phase, muted: state.muted, messages: state.messages, elapsed: state.elapsed, responding: state.responding, onMute: call.mute, onPause: call.pause, onResume: call.resume, onEnd: call.end, error: state.callError, notice: !state.notice?.err ? state.notice?.text : void 0, onRetry: state.saveFailed && state.phase === "idle" ? call.retrySave : void 0, onDismiss: call.dismissNotice, onReturn: () => ctx.layout.selectPanel(panelId) });
+    return /* @__PURE__ */ React.createElement(Floating, { key: state.callVersion, phase: state.phase, inputMode: state.inputMode, muted: state.muted, messages: state.messages, elapsed: state.elapsed, responding: state.responding, onMute: call.mute, onPause: call.pause, onResume: call.resume, onEnd: call.end, error: state.callError, notice: !state.notice?.err ? state.notice?.text : void 0, onRetry: state.saveFailed && state.phase === "idle" ? call.retrySave : void 0, onDismiss: call.dismissNotice, onReturn: () => ctx.layout.selectPanel(panelId) });
   }
   const date = (at) => {
     const d = new Date(at);
@@ -1653,7 +1823,7 @@ function makeStudio(React, ctx, panelId) {
   const selectionHandlers = /* @__PURE__ */ new WeakMap();
   const Sentence = React.memo(function Sentence2({ text, onPick, example = false }) {
     const ref = useRef(null), last = useRef(null);
-    const parts = String(text || "").split(wordsPattern), first = parts.findIndex((w) => wordPattern.test(w));
+    const { parts, partToWord } = tokenizeSentence(text), first = parts.findIndex((w) => WORD_PATTERN.test(w));
     function selected() {
       const root = ref.current, s = root?.ownerDocument.getSelection();
       if (!s || s.isCollapsed || !s.rangeCount) return false;
@@ -1664,7 +1834,7 @@ function makeStudio(React, ctx, panelId) {
       const stamp = `${value}:${r.startOffset}:${r.endOffset}`;
       if (last.current === stamp) return true;
       last.current = stamp;
-      onPick(value, text, r.cloneRange());
+      onPick(value, text, r.cloneRange(), findRangeForPhrase(text, value));
       return true;
     }
     useLayoutEffect(() => {
@@ -1677,38 +1847,45 @@ function makeStudio(React, ctx, panelId) {
     }, [text, onPick]);
     return /* @__PURE__ */ React.createElement("span", { className: "es-sentence" + (example ? " es-example-text" : ""), ref, onPointerUp: selected, onKeyUp: (e) => {
       if (e.shiftKey) selected();
-    } }, parts.map((w, i) => wordPattern.test(w) ? /* @__PURE__ */ React.createElement("span", { key: i, className: "es-word" + (example && ["figure", "out", "address", "issue"].includes(w) ? " es-ink" : ""), role: "button", tabIndex: i === first ? 0 : -1, title: `${t("\u67E5\u770B\u91CA\u4E49")} \xB7 ${w}`, onClick: (e) => {
-      if (!selected()) onPick(w, text, e.currentTarget);
-    }, onKeyDown: (e) => {
-      if (e.shiftKey) return;
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        onPick(w, text, e.currentTarget);
-      }
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-        e.preventDefault();
-        const all = Array.from(ref.current.querySelectorAll("[role=button]"));
-        const n = all.indexOf(e.currentTarget) + (e.key === "ArrowRight" ? 1 : -1);
-        all[n]?.focus();
-      }
-    } }, w) : /* @__PURE__ */ React.createElement(React.Fragment, { key: i }, w)));
+    } }, parts.map((w, i) => {
+      if (!WORD_PATTERN.test(w)) return /* @__PURE__ */ React.createElement(React.Fragment, { key: i }, w);
+      const wi = partToWord.get(i), range = wi === void 0 ? null : { start: wi, end: wi, originStart: wi, originEnd: wi };
+      return /* @__PURE__ */ React.createElement("span", { key: i, className: "es-word" + (example && ["figure", "out", "address", "issue"].includes(w) ? " es-ink" : ""), role: "button", tabIndex: i === first ? 0 : -1, title: `${t("\u67E5\u770B\u91CA\u4E49")} \xB7 ${w}`, onClick: (e) => {
+        if (!selected()) onPick(w, text, e.currentTarget, range);
+      }, onKeyDown: (e) => {
+        if (e.shiftKey) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onPick(w, text, e.currentTarget, range);
+        }
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const all = Array.from(ref.current.querySelectorAll("[role=button]"));
+          const n = all.indexOf(e.currentTarget) + (e.key === "ArrowRight" ? 1 : -1);
+          all[n]?.focus();
+        }
+      } }, w);
+    }));
   });
   function Page() {
     const [, rerender] = useState(0);
     useEffect(() => loc?.subscribe(() => rerender((n) => n + 1)), []);
     const root = useRef(null), popEl = useRef(null), anchor = useRef(null);
     const alive = useRef(false), lookupTicket = useRef(0), searchTicket = useRef(0);
-    const { link, memory, settings, phase, messages, responding, elapsed, level, muted, notice, saveFailed } = useSyncExternalStore(call.subscribe, call.getSnapshot);
+    const { link, memory, settings, phase, inputMode, messages, responding, elapsed, level, muted, notice, saveFailed } = useSyncExternalStore(call.subscribe, call.getSnapshot);
     const { req, notify, end, mute, interrupt, pause, resume, speak, retrySave } = call;
     const setSettings = (settings2) => call.patch({ settings: settings2 });
     const [tab, setTab] = useState("practice"), [typing, setTyping] = useState("");
     const [topic, setTopic] = useState(""), [query, setQuery] = useState(""), [results, setResults] = useState(null), [searching, setSearching] = useState(false), [excerpt, setExcerpt] = useState([]);
     const [pop, setPop] = useState(null), [placement, setPlacement] = useState(null), [translated, setTranslated] = useState(false);
+    const [compact, setCompact] = useState(() => typeof window !== "undefined" && window.innerWidth <= 600);
+    const [composerOpen, setComposerOpen] = useState(false);
     const [filter, setFilter] = useState(""), [review, setReview] = useState(""), [confirm, setConfirm] = useState(""), [form, setForm] = useState(settings), [key, setKey] = useState(""), [profile, setProfile] = useState(memory.profile), [busy, setBusy] = useState("");
     const [llmCatalog, setLlmCatalog] = useState(null), [llmCatalogError, setLlmCatalogError] = useState(""), [llmCatalogLoading, setLlmCatalogLoading] = useState(false);
     const [explainMode, setExplainMode] = useState(explainModeFor(settings)), [explainInfo, setExplainInfo] = useState(null);
     const catalogTicket = useRef(0), explainInfoTicket = useRef(0);
-    const active = phase !== "idle", live = phase === "live", ready = link === "ok", busyRef = useRef("");
+    const active = phase !== "idle", live = phase === "live", textOnly = inputMode === "text", ready = link === "ok", busyRef = useRef("");
+    const mobileCallMode = compact && tab === "practice" && active;
     const [officialVoices, setOfficialVoices] = useState(null);
     const modelForVoices = form.model.trim(), voiceKey = `${form.region}:${modelForVoices}`;
     const voiceCatalog = officialVoices?.key === voiceKey ? officialVoices : { ...voicesFor(modelForVoices, form.region), source: "builtin" };
@@ -1840,11 +2017,49 @@ function makeStudio(React, ctx, panelId) {
         setQuery("");
       }
     }, [live]);
+    useEffect(() => {
+      if (!active) setComposerOpen(false);
+      else if (textOnly) setComposerOpen(true);
+    }, [active, textOnly]);
+    useEffect(() => {
+      const el = root.current;
+      if (!el) return;
+      const updateSize = () => {
+        const w = el.clientWidth || el.ownerDocument.defaultView?.innerWidth || 0;
+        setCompact(w > 0 && w <= 600);
+      };
+      updateSize();
+      const ro = typeof ResizeObserver === "function" ? new ResizeObserver(updateSize) : null;
+      ro?.observe(el);
+      const win = el.ownerDocument.defaultView;
+      win?.addEventListener("resize", updateSize);
+      return () => {
+        ro?.disconnect();
+        win?.removeEventListener("resize", updateSize);
+      };
+    }, []);
+    useEffect(() => {
+      const el = root.current, win = el?.ownerDocument?.defaultView, vv = win?.visualViewport;
+      if (!el || !vv || !mobileCallMode) {
+        el?.style.removeProperty("--es-vvh");
+        return;
+      }
+      const sync = () => {
+        el.style.setProperty("--es-vvh", `${Math.round(vv.height)}px`);
+        if (follow.current && captionBox.current && !pop) captionBox.current.scrollTop = captionBox.current.scrollHeight;
+      };
+      sync();
+      vv.addEventListener("resize", sync);
+      return () => {
+        vv.removeEventListener("resize", sync);
+        el.style.removeProperty("--es-vvh");
+      };
+    }, [mobileCallMode, pop]);
     const captionBox = useRef(null), follow = useRef(true);
     useLayoutEffect(() => {
       const el = captionBox.current;
       if (follow.current && el && !pop) el.scrollTop = el.scrollHeight;
-    }, [messages, tab]);
+    }, [messages, tab, mobileCallMode, composerOpen]);
     useEffect(() => {
       const panel = root.current, doc = panel.ownerDocument;
       let timer, previous = null;
@@ -1868,7 +2083,7 @@ function makeStudio(React, ctx, panelId) {
         doc.removeEventListener("selectionchange", changed);
       };
     }, []);
-    function start() {
+    function start(playbackOnly = false) {
       if (active || !ready) return;
       if (!settings.hasKey) {
         navigate("settings");
@@ -1876,8 +2091,9 @@ function makeStudio(React, ctx, panelId) {
       }
       follow.current = true;
       dismiss();
+      setComposerOpen(Boolean(playbackOnly));
       void call.start({ topic: topic.trim() || t("\u81EA\u7531\u5BF9\u8BDD"), context: excerpt.map((x) => `${x.title}
-${x.snippet}`).join("\n\n") });
+${x.snippet}`).join("\n\n"), playbackOnly: Boolean(playbackOnly) });
     }
     function sendText(e) {
       e.preventDefault();
@@ -1962,29 +2178,49 @@ ${x.snippet}`).join("\n\n") });
         setProfile(m.profile);
       });
     }
-    async function lookup(action, word, sentence, el) {
+    async function lookup(action, word, sentence, el, range) {
       const ticket = ++lookupTicket.current;
       if (el) {
         anchor.current = el;
         setPlacement(null);
       }
-      setPop((p) => ({ word, sentence, action, loading: true, result: el ? null : p?.result, error: "" }));
+      setPop((p) => {
+        const nextRange = range !== void 0 ? range : p?.sentence === sentence && p?.word === word ? p.range : findRangeForPhrase(sentence, word);
+        return { word, sentence, action, range: nextRange, loading: true, result: el ? null : p?.result, error: "" };
+      });
       try {
         const r = await req(action, { word, sentence });
-        if (ticket === lookupTicket.current) setPop({ word, sentence, action, loading: false, result: r, error: "" });
+        if (ticket === lookupTicket.current) setPop((p) => ({ word, sentence, action, range: range !== void 0 ? range : p?.range ?? null, loading: false, result: r, error: "" }));
       } catch (e) {
         if (ticket === lookupTicket.current) setPop((p) => ({ ...p, loading: false, error: describe(e) }));
       }
     }
-    const pick = React.useCallback((w, s, el) => {
-      lookup("lookup", w, s, el);
+    const pick = React.useCallback((w, s, el, range) => {
+      lookup("lookup", w, s, el, range ?? findRangeForPhrase(s, w));
     }, []);
+    function expandPop(direction) {
+      if (!pop?.range) return;
+      const next = expandRange(pop.sentence, pop.range, direction);
+      if (!next) return;
+      lookup("lookup", next.phrase, pop.sentence, null, next.range);
+    }
     const popOpen = !!pop, focusBubble = useRef(false);
     useLayoutEffect(() => {
       if (!popOpen) return;
       const el = popEl.current, r = root.current;
       if (!el || !r) return;
-      const win = r.ownerDocument.defaultView;
+      const doc = r.ownerDocument, win = doc.defaultView;
+      function keydown(e) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          dismiss(true);
+        }
+      }
+      if (compact) {
+        setPlacement(null);
+        doc.addEventListener("keydown", keydown);
+        return () => doc.removeEventListener("keydown", keydown);
+      }
       function position() {
         if (!anchor.current) return;
         const a = anchor.current.getBoundingClientRect(), b = r.getBoundingClientRect();
@@ -2008,13 +2244,6 @@ ${x.snippet}`).join("\n\n") });
       function outside(e) {
         if (!el.contains(e.target) && !anchor.current?.contains?.(e.target)) dismiss();
       }
-      function keydown(e) {
-        if (e.key === "Escape") {
-          e.preventDefault();
-          dismiss(true);
-        }
-      }
-      const doc = r.ownerDocument;
       doc.addEventListener("pointerdown", outside);
       doc.addEventListener("keydown", keydown);
       return () => {
@@ -2024,7 +2253,7 @@ ${x.snippet}`).join("\n\n") });
         doc.removeEventListener("pointerdown", outside);
         doc.removeEventListener("keydown", keydown);
       };
-    }, [popOpen, pop?.word, pop?.sentence, pop?.loading, pop?.result, pop?.error]);
+    }, [compact, popOpen, pop?.word, pop?.sentence, pop?.loading, pop?.result, pop?.error]);
     useLayoutEffect(() => {
       if (!popOpen) {
         focusBubble.current = false;
@@ -2073,6 +2302,8 @@ ${x.snippet}`;
     const stateLabel = link === "down" ? "\u672C\u673A\u8FDE\u63A5\u4E2D\u65AD" : link === "pending" ? "\u6B63\u5728\u8BFB\u53D6\u5DE5\u4F5C\u53F0" : { idle: "\u51C6\u5907\u5C31\u7EEA", permission: "\u5728\u672C\u673A\u51C6\u5907\u9EA6\u514B\u98CE", connecting: "\u6B63\u5728\u8FDE\u63A5\u5343\u95EE", live: "\u5B9E\u65F6\u5BF9\u8BDD\u4E2D", paused: "\u5DF2\u6682\u505C", stopping: "\u6B63\u5728\u7ED3\u675F" }[phase];
     const rows = memory.words || [], sessions = memory.sessions || [], detail = review ? sessions.find((x) => x.id === review) : null;
     const saved = pop && rows.some((x) => x.word?.toLowerCase() === (pop.result?.word || pop.word).toLowerCase());
+    const popExpand = pop?.range ? expansionOptions(pop.sentence, pop.range) : null;
+    const showNoMicShortcut = Boolean(notice?.err && !active && settings.hasKey && notice.text.includes("\u65E0\u9EA6\u6587\u5B57\u7EC3\u4E60"));
     function saveWord() {
       const w = pop?.result;
       if (!w) return;
@@ -2089,10 +2320,13 @@ ${x.snippet}`;
         }))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "es-bubble-read", onClick: () => speak(text), title: t("\u6717\u8BFB"), "aria-label": t("\u6717\u8BFB") + " \xB7 " + text.slice(0, 60) }, /* @__PURE__ */ React.createElement(Icon, { name: "audio", size: 12 }), t("\u6717\u8BFB"))), self && /* @__PURE__ */ React.createElement("span", { className: "es-avatar es-avatar-me", "aria-hidden": "true" }, t("\u4F60").slice(0, 1)));
       });
     }
-    return /* @__PURE__ */ React.createElement("div", { className: "es-root", ref: root }, /* @__PURE__ */ React.createElement("style", null, studio_default), /* @__PURE__ */ React.createElement("div", { className: "es-wrap" }, /* @__PURE__ */ React.createElement("header", { className: "es-header" }, /* @__PURE__ */ React.createElement("div", { className: "es-brand" }, /* @__PURE__ */ React.createElement("span", { className: "es-brandmark" }, /* @__PURE__ */ React.createElement(Icon, { name: "mark", size: 26 })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "es-kicker" }, "ENGLISH STUDIO"), /* @__PURE__ */ React.createElement("h1", null, t("\u82F1\u8BED\u5DE5\u4F5C\u53F0")))), /* @__PURE__ */ React.createElement("div", { className: "es-header-actions" }, active && tab !== "practice" && /* @__PURE__ */ React.createElement(Btn, { icon: "mic", onClick: () => navigate("practice") }, t("\u8FD4\u56DE\u901A\u8BDD")), /* @__PURE__ */ React.createElement(Btn, { icon: "tune", variant: tab === "settings" ? "soft" : "plain", "aria-current": tab === "settings" ? "page" : void 0, onClick: () => navigate("settings") }, t("\u8BBE\u7F6E")))), /* @__PURE__ */ React.createElement("nav", { className: "es-nav", "aria-label": t("\u5DE5\u4F5C\u53F0\u5BFC\u822A") }, [["practice", "headphones", "\u53E3\u8BED\u7EC3\u4E60"], ["words", "book", "\u751F\u8BCD\u672C"], ["history", "history", "\u7EC3\u4E60\u5386\u53F2"]].map(([id, icon, label]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: id, "aria-current": tab === id ? "page" : void 0, className: tab === id ? "es-selected" : "", onClick: () => navigate(id) }, /* @__PURE__ */ React.createElement(Icon, { name: icon }), t(label), id === "words" && rows.length > 0 && /* @__PURE__ */ React.createElement("span", { className: "es-count" }, rows.length)))), notice && /* @__PURE__ */ React.createElement("div", { role: notice.err ? "alert" : "status", className: "es-notice" + (notice.err ? " es-error" : "") }, /* @__PURE__ */ React.createElement("span", null, notice.text), link === "down" && /* @__PURE__ */ React.createElement(Btn, { onClick: call.ensureConnected }, t("\u91CD\u8FDE")), /* @__PURE__ */ React.createElement(Btn, { variant: "icononly", icon: "close", "aria-label": t("\u5173\u95ED"), onClick: call.dismissNotice })), link === "down" && !notice && /* @__PURE__ */ React.createElement("div", { className: "es-notice es-error" }, t("\u672C\u673A\u8FDE\u63A5\u4E2D\u65AD"), /* @__PURE__ */ React.createElement(Btn, { onClick: call.ensureConnected }, t("\u91CD\u8FDE"))), saveFailed && ready && !active && /* @__PURE__ */ React.createElement("div", { className: "es-notice" }, /* @__PURE__ */ React.createElement(Btn, { onClick: retrySave, disabled: !!busy }, t("\u91CD\u8BD5\u4FDD\u5B58\u5B57\u5E55"))), tab === "practice" && /* @__PURE__ */ React.createElement("div", { className: "es-grid" }, /* @__PURE__ */ React.createElement("main", { className: "es-stream" }, /* @__PURE__ */ React.createElement("section", { className: "es-card es-hero" + (live ? " es-onair" : "") }, /* @__PURE__ */ React.createElement("div", { className: "es-hero-top" }, /* @__PURE__ */ React.createElement("span", { className: "es-kicker" }, /* @__PURE__ */ React.createElement(Icon, { name: "headphones", size: 14 }), " SPEAKING ROOM"), /* @__PURE__ */ React.createElement("span", { className: "es-status" + (live ? " es-live" : phase === "paused" ? " es-paused" : ""), role: "status" }, /* @__PURE__ */ React.createElement("i", null), t(stateLabel), (live || phase === "paused") && " \xB7 " + clock(elapsed))), /* @__PURE__ */ React.createElement("h2", null, t(active ? "\u5B9E\u65F6\u8BED\u97F3\u7EC3\u4E60" : "\u7528\u82F1\u8BED\u804A\u4E00\u4F1A\u513F")), /* @__PURE__ */ React.createElement("p", { className: "es-hero-description" }, t({ idle: "\u9009\u62E9\u8BDD\u9898\uFF0C\u4E0E\u5343\u95EE\u81EA\u7136\u4EA4\u8C08\u3002\u9047\u5230\u964C\u751F\u8868\u8FBE\uFF0C\u76F4\u63A5\u5728\u5B57\u5E55\u4E0A\u9009\u8BCD\u3002", permission: "\u8BF7\u5141\u8BB8\u6D4F\u89C8\u5668\u4F7F\u7528\u9EA6\u514B\u98CE\u3002\u82E5\u6388\u6743\u6846\u672A\u51FA\u73B0\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u7684\u9EA6\u514B\u98CE\u6743\u9650\u3002", connecting: "\u6B63\u5728\u5EFA\u7ACB\u8BED\u97F3\u8FDE\u63A5\uFF0C\u51C6\u5907\u597D\u540E\u5C31\u53EF\u4EE5\u5F00\u53E3\u3002", live: muted ? "\u9EA6\u514B\u98CE\u5DF2\u9759\u97F3\uFF0C\u53EF\u7EE7\u7EED\u4F7F\u7528\u6587\u5B57\u3002" : "\u76F4\u63A5\u5F00\u53E3\u5373\u53EF\uFF1B\u4F60\u8BF4\u8BDD\u65F6\u4F1A\u6253\u65AD\u5F53\u524D\u56DE\u590D\u3002", paused: "\u5DF2\u6682\u505C\uFF1A\u9EA6\u514B\u98CE\u3001\u64AD\u653E\u4E0E\u8BA1\u65F6\u5DF2\u505C\u6B62\uFF0C\u8BDD\u9898\u4E0A\u4E0B\u6587\u4FDD\u7559\u4E2D\u3002\u70B9\u300C\u7EE7\u7EED\u7EC3\u4E60\u300D\u63A5\u7740\u521A\u624D\u7684\u8BDD\u9898\u804A\u3002", stopping: "\u6B63\u5728\u4FDD\u5B58\u672C\u6B21\u5B57\u5E55\u5E76\u91CA\u653E\u9EA6\u514B\u98CE\u3002" }[phase])), (phase === "connecting" || phase === "permission" || phase === "stopping" || link === "pending") && /* @__PURE__ */ React.createElement("progress", { className: "es-progress", "aria-label": t(stateLabel) }), /* @__PURE__ */ React.createElement("div", { className: "es-hero-bottom" }, /* @__PURE__ */ React.createElement("div", { className: "es-actions" }, !active ? /* @__PURE__ */ React.createElement(Btn, { variant: "primary", icon: settings.hasKey ? "mic" : "key", disabled: !ready, onClick: start }, t(settings.hasKey ? "\u5F00\u59CB\u8BED\u97F3\u7EC3\u4E60" : "\u914D\u7F6E\u8BED\u97F3\u8FDE\u63A5"), /* @__PURE__ */ React.createElement(Icon, { name: "arrow", size: 14 })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Btn, { icon: "stop", variant: "primary", disabled: phase === "stopping", onClick: end }, t(live || phase === "paused" ? "\u7ED3\u675F\u5E76\u4FDD\u5B58" : "\u53D6\u6D88\u8FDE\u63A5")), (live || phase === "paused") && /* @__PURE__ */ React.createElement(Btn, { icon: phase === "paused" ? "play" : "pause", variant: phase === "paused" ? "soft" : "plain", onClick: phase === "paused" ? resume : pause }, t(phase === "paused" ? "\u7EE7\u7EED\u7EC3\u4E60" : "\u6682\u505C")), live && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Btn, { icon: muted ? "mute" : "mic", "aria-pressed": muted, onClick: mute }, t(muted ? "\u5F00\u542F\u9EA6\u514B\u98CE" : "\u9759\u97F3")), /* @__PURE__ */ React.createElement(Btn, { icon: "stop", variant: "flat", onClick: interrupt }, t("\u6253\u65AD\u56DE\u590D"))))), live && /* @__PURE__ */ React.createElement("meter", { min: "0", max: "1", value: muted ? 0 : level, "aria-label": t("\u9EA6\u514B\u98CE\u8F93\u5165\u97F3\u91CF"), title: t("\u9EA6\u514B\u98CE\u8F93\u5165\u97F3\u91CF") })), (live || phase === "paused") && /* @__PURE__ */ React.createElement("small", { className: "es-footnote" }, t("\u5207\u6362 DSH \u9875\u9762\u4E0D\u4F1A\u7ED3\u675F\u901A\u8BDD\uFF1B\u53EF\u5728\u60AC\u6D6E\u7A97\u9759\u97F3\u3001\u6682\u505C\u6216\u7ED3\u675F\u3002")), !active && /* @__PURE__ */ React.createElement("small", { className: "es-footnote" }, !ready ? t(stateLabel) : settings.hasKey ? t("\u5F00\u59CB\u540E\uFF0C\u9EA6\u514B\u98CE\u97F3\u9891\u4F1A\u53D1\u9001\u81F3\u767E\u70BC\uFF08{region}\uFF09\u3002\u672C\u6B21\u9644\u5E26 {count} \u6761\u804A\u5929\u6458\u5F55\uFF0C\u4EC5\u4F7F\u7528\u4E00\u6B21\uFF1B\u5B57\u5E55\u4FDD\u5B58\u5728\u672C\u673A\u3002", { region: t(settings.region === "sg" ? "\u65B0\u52A0\u5761" : "\u5317\u4EAC"), count: excerpt.length }) : t("\u9700\u8981\u767E\u70BC API Key\uFF1B\u4E0B\u65B9\u5212\u8BCD\u793A\u4F8B\u4E0D\u9700\u8981\u5BC6\u94A5\u3002"), ready && settings.webSearch !== false && settings.webSearchSupported && /* @__PURE__ */ React.createElement("span", { className: "es-search-badge" }, /* @__PURE__ */ React.createElement(Icon, { name: "search", size: 12 }), t("\u8054\u7F51\u641C\u7D22\u5DF2\u5F00\u542F \xB7 \u6309\u9700\u641C\u7D22")))), (active || messages.length > 0) && /* @__PURE__ */ React.createElement("section", { className: "es-card es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "TRANSCRIPT", title: live || phase === "paused" ? "\u5B9E\u65F6\u5B57\u5E55" : "\u672C\u6B21\u5B57\u5E55", aside: live ? /* @__PURE__ */ React.createElement("span", { className: "es-meta" }, t(responding ? "\u6B63\u5728\u63A5\u6536\u56DE\u590D" : "\u7B49\u5F85\u8F93\u5165")) : phase === "paused" ? /* @__PURE__ */ React.createElement("span", { className: "es-meta" }, t("\u5DF2\u6682\u505C")) : null }), /* @__PURE__ */ React.createElement("div", { className: "es-captions", ref: captionBox, onScroll: (e) => {
+    return /* @__PURE__ */ React.createElement("div", { className: "es-root" + (mobileCallMode ? " es-root-oncall" : ""), "data-dsh-adapt": "off", ref: root }, /* @__PURE__ */ React.createElement("style", null, studio_default), mobileCallMode ? /* @__PURE__ */ React.createElement("div", { className: "es-mobile-call" }, /* @__PURE__ */ React.createElement("header", { className: "es-mcall-top" }, /* @__PURE__ */ React.createElement("div", { className: "es-mcall-meta" }, /* @__PURE__ */ React.createElement("span", { className: "es-status" + (live ? " es-live" : phase === "paused" ? " es-paused" : ""), role: "status" }, /* @__PURE__ */ React.createElement("i", null), t(stateLabel), (live || phase === "paused") && " \xB7 " + clock(elapsed)), live && !textOnly && /* @__PURE__ */ React.createElement("meter", { className: "es-mcall-meter", min: "0", max: "1", value: muted ? 0 : level, "aria-label": t("\u9EA6\u514B\u98CE\u8F93\u5165\u97F3\u91CF"), title: t("\u9EA6\u514B\u98CE\u8F93\u5165\u97F3\u91CF") }), textOnly && /* @__PURE__ */ React.createElement("span", { className: "es-label" }, t("\u65E0\u9EA6\u6A21\u5F0F"))), /* @__PURE__ */ React.createElement("div", { className: "es-header-actions" }, (live || phase === "paused") && !textOnly && /* @__PURE__ */ React.createElement(Btn, { icon: "keyboard", variant: composerOpen ? "soft" : "plain", "aria-pressed": composerOpen, "aria-label": t(composerOpen ? "\u6536\u8D77\u952E\u76D8" : "\u8F93\u5165\u6587\u5B57"), title: t(composerOpen ? "\u6536\u8D77\u952E\u76D8" : "\u8F93\u5165\u6587\u5B57"), onClick: () => setComposerOpen((v) => !v) }), /* @__PURE__ */ React.createElement(Btn, { icon: "tune", variant: "plain", "aria-label": t("\u8BBE\u7F6E"), title: t("\u8BBE\u7F6E"), onClick: () => navigate("settings") }))), (phase === "connecting" || phase === "permission" || phase === "stopping" || link === "pending") && /* @__PURE__ */ React.createElement("progress", { className: "es-progress es-mcall-progress", "aria-label": t(stateLabel) }), notice && /* @__PURE__ */ React.createElement("div", { role: notice.err ? "alert" : "status", className: "es-notice es-mcall-notice" + (notice.err ? " es-error" : "") }, /* @__PURE__ */ React.createElement("span", null, notice.text), /* @__PURE__ */ React.createElement(Btn, { variant: "icononly", icon: "close", "aria-label": t("\u5173\u95ED"), onClick: call.dismissNotice })), /* @__PURE__ */ React.createElement("div", { className: "es-captions es-mcall-captions", ref: captionBox, onScroll: (e) => {
       const el = e.currentTarget;
       follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
-    } }, transcript(messages)), (live || phase === "paused") && /* @__PURE__ */ React.createElement("form", { className: "es-inputrow", onSubmit: sendText }, /* @__PURE__ */ React.createElement("input", { "aria-label": t("\u4E5F\u53EF\u4EE5\u8F93\u5165\u82F1\u6587\u2026"), placeholder: phase === "paused" ? t("\u5DF2\u6682\u505C\uFF0C\u70B9\u51FB\u300C\u7EE7\u7EED\u300D\u6062\u590D\u5BF9\u8BDD\u2026") : t("\u4E5F\u53EF\u4EE5\u8F93\u5165\u82F1\u6587\u2026"), value: typing, disabled: phase === "paused", maxLength: 2e3, onChange: (e) => setTyping(e.target.value) }), /* @__PURE__ */ React.createElement("button", { className: "es-btn", disabled: !live || !typing.trim() || !!busy, type: "submit" }, /* @__PURE__ */ React.createElement(Icon, { name: "send" }), t("\u53D1\u9001")))), /* @__PURE__ */ React.createElement("section", { className: "es-card es-sample es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "PHRASE LAB", title: "\u4E92\u52A8\u793A\u4F8B", aside: /* @__PURE__ */ React.createElement("span", { className: "es-label" }, t("\u70B9\u51FB\u5355\u8BCD\uFF0C\u62D6\u9009\u77ED\u8BED")) }), /* @__PURE__ */ React.createElement("div", { className: "es-quote" }, /* @__PURE__ */ React.createElement(Icon, { name: "quote", size: 22 }), /* @__PURE__ */ React.createElement("p", { lang: "en" }, /* @__PURE__ */ React.createElement(Sentence, { text: SAMPLE, onPick: pick, example: true })), /* @__PURE__ */ React.createElement("button", { className: "es-textbutton", onClick: () => setTranslated(!translated), "aria-expanded": translated }, t(translated ? "\u6536\u8D77\u53C2\u8003\u8BD1\u6587" : "\u5C55\u5F00\u53C2\u8003\u8BD1\u6587"), /* @__PURE__ */ React.createElement(Icon, { name: "chevron", size: 13 })), translated && /* @__PURE__ */ React.createElement("div", { className: "es-translation", lang: "zh" }, "\u8BA9\u6211\u4EEC\u60F3\u60F3\uFF0C\u8BE5\u600E\u4E48\u89E3\u51B3\u8FD9\u4E2A\u95EE\u9898\u3002")), /* @__PURE__ */ React.createElement("div", { className: "es-examples" }, /* @__PURE__ */ React.createElement("span", null, t("\u8BD5\u8BD5\u8FD9\u4E09\u4E2A\u8868\u8FBE")), ["figure out", "address", "issue"].map((w) => /* @__PURE__ */ React.createElement("button", { key: w, type: "button", className: "es-chip", onClick: (e) => pick(w, SAMPLE, e.currentTarget) }, w, /* @__PURE__ */ React.createElement(Icon, { name: "arrow", size: 12 })))))), /* @__PURE__ */ React.createElement("aside", { className: "es-stream" }, /* @__PURE__ */ React.createElement("section", { className: "es-card es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "TOPIC", title: "\u672C\u6B21\u8BDD\u9898", aside: /* @__PURE__ */ React.createElement("span", { className: "es-heading-icon" }, /* @__PURE__ */ React.createElement(Icon, { name: "topic" })) }), /* @__PURE__ */ React.createElement("input", { className: "es-topic-input", "aria-label": t("\u672C\u6B21\u8BDD\u9898"), value: topic, maxLength: 300, disabled: active, onChange: (e) => setTopic(e.target.value), placeholder: t("\u5199\u4E0B\u60F3\u7EC3\u4E60\u7684\u8BDD\u9898") }), /* @__PURE__ */ React.createElement("div", { className: "es-chips" }, ["\u81EA\u7531\u5BF9\u8BDD", "\u5496\u5561\u5E97\u70B9\u5355", "\u5DE5\u4F5C\u6C9F\u901A", "\u65C5\u884C\u95EE\u8DEF"].map((x) => /* @__PURE__ */ React.createElement("button", { type: "button", disabled: active, key: x, className: "es-chip" + ((topic || t("\u81EA\u7531\u5BF9\u8BDD")) === t(x) ? " es-chosen" : ""), "aria-pressed": (topic || t("\u81EA\u7531\u5BF9\u8BDD")) === t(x), onClick: () => setTopic(t(x)) }, t(x)))), /* @__PURE__ */ React.createElement("details", { className: "es-context" }, /* @__PURE__ */ React.createElement("summary", null, /* @__PURE__ */ React.createElement(Icon, { name: "link", size: 15 }), t("\u6DFB\u52A0\u804A\u5929\u6458\u5F55"), !!excerpt.length && /* @__PURE__ */ React.createElement("span", { className: "es-count" }, excerpt.length), /* @__PURE__ */ React.createElement(Icon, { name: "chevron", size: 14 })), /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u4ECE DSH \u804A\u5929\u4E2D\u641C\u7D22\uFF0C\u53EA\u6709\u4F60\u9009\u4E2D\u7684\u6458\u5F55\u4F1A\u4F5C\u4E3A\u672C\u6B21\u8BDD\u9898\u7D20\u6750\u3002")), /* @__PURE__ */ React.createElement("form", { className: "es-inputrow", onSubmit: (e) => {
+    } }, transcript(messages)), /* @__PURE__ */ React.createElement("div", { className: "es-mcall-dock" }, /* @__PURE__ */ React.createElement("div", { className: "es-mcall-hint" }, live && responding ? t("\u6B63\u5728\u63A5\u6536\u56DE\u590D") : phase === "paused" ? t("\u5DF2\u6682\u505C\uFF0C\u70B9\u51FB\u300C\u7EE7\u7EED\u300D\u6062\u590D\u5BF9\u8BDD\u2026") : textOnly && live ? t("\u65E0\u9EA6\u6A21\u5F0F\uFF1A\u5916\u6559\u7167\u5E38\u8BED\u97F3\u56DE\u590D\uFF0C\u8BF7\u5728\u4E0B\u65B9\u6253\u5B57\u6216\u7528\u624B\u673A\u952E\u76D8\u8BED\u97F3\u8F93\u5165\u3002") : live && muted ? t("\u9EA6\u514B\u98CE\u5DF2\u9759\u97F3\uFF0C\u53EF\u7EE7\u7EED\u4F7F\u7528\u6587\u5B57\u3002") : t("\u70B9\u8BCD\u67E5\u91CA\u4E49\uFF0C\u5E95\u90E8\u53EF\u4E00\u952E\u6269\u6210\u77ED\u8BED")), (live || phase === "paused") && (textOnly || composerOpen) && /* @__PURE__ */ React.createElement("form", { className: "es-inputrow", onSubmit: sendText }, /* @__PURE__ */ React.createElement("input", { "aria-label": t("\u4E5F\u53EF\u4EE5\u8F93\u5165\u82F1\u6587\u2026"), placeholder: phase === "paused" ? t("\u5DF2\u6682\u505C\uFF0C\u70B9\u51FB\u300C\u7EE7\u7EED\u300D\u6062\u590D\u5BF9\u8BDD\u2026") : t("\u4E5F\u53EF\u4EE5\u8F93\u5165\u82F1\u6587\u2026"), value: typing, disabled: phase === "paused", maxLength: 2e3, onChange: (e) => setTyping(e.target.value) }), /* @__PURE__ */ React.createElement("button", { className: "es-btn es-primary", disabled: !live || !typing.trim() || !!busy, type: "submit" }, /* @__PURE__ */ React.createElement(Icon, { name: "send" }), t("\u53D1\u9001"))), /* @__PURE__ */ React.createElement("div", { className: "es-mcall-controls", role: "group", "aria-label": t("\u901A\u8BDD\u63A7\u5236") }, live && !textOnly && /* @__PURE__ */ React.createElement(Btn, { icon: muted ? "mute" : "mic", variant: muted ? "soft" : "plain", "aria-pressed": muted, onClick: mute }, t(muted ? "\u5F00\u542F\u9EA6\u514B\u98CE" : "\u9759\u97F3")), (live || phase === "paused") && /* @__PURE__ */ React.createElement(Btn, { icon: phase === "paused" ? "play" : "pause", variant: phase === "paused" ? "soft" : "plain", onClick: phase === "paused" ? resume : pause }, t(phase === "paused" ? "\u7EE7\u7EED\u7EC3\u4E60" : "\u6682\u505C")), live && /* @__PURE__ */ React.createElement(Btn, { icon: "stop", variant: "plain", onClick: interrupt }, t("\u6253\u65AD\u56DE\u590D")), /* @__PURE__ */ React.createElement(Btn, { icon: "stop", variant: "primary", className: "es-mcall-end", disabled: phase === "stopping", onClick: end }, t(live || phase === "paused" ? "\u7ED3\u675F\u5E76\u4FDD\u5B58" : "\u53D6\u6D88\u8FDE\u63A5"))))) : /* @__PURE__ */ React.createElement("div", { className: "es-wrap" }, /* @__PURE__ */ React.createElement("header", { className: "es-header" }, /* @__PURE__ */ React.createElement("div", { className: "es-brand" }, /* @__PURE__ */ React.createElement("span", { className: "es-brandmark" }, /* @__PURE__ */ React.createElement(Icon, { name: "mark", size: 26 })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "es-kicker" }, "ENGLISH STUDIO"), /* @__PURE__ */ React.createElement("h1", null, t("\u82F1\u8BED\u5DE5\u4F5C\u53F0")))), /* @__PURE__ */ React.createElement("div", { className: "es-header-actions" }, active && tab !== "practice" && /* @__PURE__ */ React.createElement(Btn, { icon: "mic", onClick: () => navigate("practice") }, t("\u8FD4\u56DE\u901A\u8BDD")), /* @__PURE__ */ React.createElement(Btn, { icon: "tune", variant: tab === "settings" ? "soft" : "plain", "aria-current": tab === "settings" ? "page" : void 0, onClick: () => navigate("settings") }, t("\u8BBE\u7F6E")))), /* @__PURE__ */ React.createElement("nav", { className: "es-nav", "aria-label": t("\u5DE5\u4F5C\u53F0\u5BFC\u822A") }, [["practice", "headphones", "\u53E3\u8BED\u7EC3\u4E60"], ["words", "book", "\u751F\u8BCD\u672C"], ["history", "history", "\u7EC3\u4E60\u5386\u53F2"]].map(([id, icon, label]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: id, "aria-current": tab === id ? "page" : void 0, className: tab === id ? "es-selected" : "", onClick: () => navigate(id) }, /* @__PURE__ */ React.createElement(Icon, { name: icon }), t(label), id === "words" && rows.length > 0 && /* @__PURE__ */ React.createElement("span", { className: "es-count" }, rows.length)))), notice && /* @__PURE__ */ React.createElement("div", { role: notice.err ? "alert" : "status", className: "es-notice" + (notice.err ? " es-error" : "") }, /* @__PURE__ */ React.createElement("span", null, notice.text), showNoMicShortcut && /* @__PURE__ */ React.createElement(Btn, { variant: "soft", onClick: () => start(true) }, t("\u6539\u7528\u65E0\u9EA6\u6587\u5B57\u7EC3\u4E60")), link === "down" && /* @__PURE__ */ React.createElement(Btn, { onClick: call.ensureConnected }, t("\u91CD\u8FDE")), /* @__PURE__ */ React.createElement(Btn, { variant: "icononly", icon: "close", "aria-label": t("\u5173\u95ED"), onClick: call.dismissNotice })), link === "down" && !notice && /* @__PURE__ */ React.createElement("div", { className: "es-notice es-error" }, t("\u672C\u673A\u8FDE\u63A5\u4E2D\u65AD"), /* @__PURE__ */ React.createElement(Btn, { onClick: call.ensureConnected }, t("\u91CD\u8FDE"))), saveFailed && ready && !active && /* @__PURE__ */ React.createElement("div", { className: "es-notice" }, /* @__PURE__ */ React.createElement(Btn, { onClick: retrySave, disabled: !!busy }, t("\u91CD\u8BD5\u4FDD\u5B58\u5B57\u5E55"))), tab === "practice" && /* @__PURE__ */ React.createElement("div", { className: "es-grid" }, /* @__PURE__ */ React.createElement("main", { className: "es-stream" }, /* @__PURE__ */ React.createElement("section", { className: "es-card es-hero" + (live ? " es-onair" : "") }, /* @__PURE__ */ React.createElement("div", { className: "es-hero-top" }, /* @__PURE__ */ React.createElement("span", { className: "es-kicker" }, /* @__PURE__ */ React.createElement(Icon, { name: "headphones", size: 14 }), " SPEAKING ROOM"), /* @__PURE__ */ React.createElement("span", { className: "es-status" + (live ? " es-live" : phase === "paused" ? " es-paused" : ""), role: "status" }, /* @__PURE__ */ React.createElement("i", null), t(stateLabel), (live || phase === "paused") && " \xB7 " + clock(elapsed))), /* @__PURE__ */ React.createElement("h2", null, t(active ? "\u5B9E\u65F6\u8BED\u97F3\u7EC3\u4E60" : "\u7528\u82F1\u8BED\u804A\u4E00\u4F1A\u513F")), /* @__PURE__ */ React.createElement("p", { className: "es-hero-description" }, t({ idle: "\u9009\u62E9\u8BDD\u9898\uFF0C\u4E0E\u5343\u95EE\u81EA\u7136\u4EA4\u8C08\u3002\u9047\u5230\u964C\u751F\u8868\u8FBE\uFF0C\u76F4\u63A5\u5728\u5B57\u5E55\u4E0A\u9009\u8BCD\u3002", permission: "\u8BF7\u5141\u8BB8\u6D4F\u89C8\u5668\u4F7F\u7528\u9EA6\u514B\u98CE\u3002\u82E5\u6388\u6743\u6846\u672A\u51FA\u73B0\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u7684\u9EA6\u514B\u98CE\u6743\u9650\u3002", connecting: "\u6B63\u5728\u5EFA\u7ACB\u8BED\u97F3\u8FDE\u63A5\uFF0C\u51C6\u5907\u597D\u540E\u5C31\u53EF\u4EE5\u5F00\u53E3\u3002", live: textOnly ? "\u65E0\u9EA6\u6A21\u5F0F\uFF1A\u5916\u6559\u7167\u5E38\u8BED\u97F3\u56DE\u590D\uFF0C\u8BF7\u5728\u4E0B\u65B9\u6253\u5B57\u6216\u7528\u624B\u673A\u952E\u76D8\u8BED\u97F3\u8F93\u5165\u3002" : muted ? "\u9EA6\u514B\u98CE\u5DF2\u9759\u97F3\uFF0C\u53EF\u7EE7\u7EED\u4F7F\u7528\u6587\u5B57\u3002" : "\u76F4\u63A5\u5F00\u53E3\u5373\u53EF\uFF1B\u4F60\u8BF4\u8BDD\u65F6\u4F1A\u6253\u65AD\u5F53\u524D\u56DE\u590D\u3002", paused: "\u5DF2\u6682\u505C\uFF1A\u9EA6\u514B\u98CE\u3001\u64AD\u653E\u4E0E\u8BA1\u65F6\u5DF2\u505C\u6B62\uFF0C\u8BDD\u9898\u4E0A\u4E0B\u6587\u4FDD\u7559\u4E2D\u3002\u70B9\u300C\u7EE7\u7EED\u7EC3\u4E60\u300D\u63A5\u7740\u521A\u624D\u7684\u8BDD\u9898\u804A\u3002", stopping: "\u6B63\u5728\u4FDD\u5B58\u672C\u6B21\u5B57\u5E55\u5E76\u91CA\u653E\u9EA6\u514B\u98CE\u3002" }[phase])), (phase === "connecting" || phase === "permission" || phase === "stopping" || link === "pending") && /* @__PURE__ */ React.createElement("progress", { className: "es-progress", "aria-label": t(stateLabel) }), /* @__PURE__ */ React.createElement("div", { className: "es-hero-bottom" }, /* @__PURE__ */ React.createElement("div", { className: "es-actions" }, !active ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Btn, { variant: "primary", icon: settings.hasKey ? "mic" : "key", disabled: !ready, onClick: () => start(false) }, t(settings.hasKey ? "\u5F00\u59CB\u8BED\u97F3\u7EC3\u4E60" : "\u914D\u7F6E\u8BED\u97F3\u8FDE\u63A5"), /* @__PURE__ */ React.createElement(Icon, { name: "arrow", size: 14 })), settings.hasKey && /* @__PURE__ */ React.createElement(Btn, { variant: "plain", icon: "keyboard", disabled: !ready, onClick: () => start(true) }, t("\u65E0\u9EA6\u6587\u5B57\u7EC3\u4E60"))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Btn, { icon: "stop", variant: "primary", disabled: phase === "stopping", onClick: end }, t(live || phase === "paused" ? "\u7ED3\u675F\u5E76\u4FDD\u5B58" : "\u53D6\u6D88\u8FDE\u63A5")), (live || phase === "paused") && /* @__PURE__ */ React.createElement(Btn, { icon: phase === "paused" ? "play" : "pause", variant: phase === "paused" ? "soft" : "plain", onClick: phase === "paused" ? resume : pause }, t(phase === "paused" ? "\u7EE7\u7EED\u7EC3\u4E60" : "\u6682\u505C")), live && !textOnly && /* @__PURE__ */ React.createElement(Btn, { icon: muted ? "mute" : "mic", "aria-pressed": muted, onClick: mute }, t(muted ? "\u5F00\u542F\u9EA6\u514B\u98CE" : "\u9759\u97F3")), live && /* @__PURE__ */ React.createElement(Btn, { icon: "stop", variant: "flat", onClick: interrupt }, t("\u6253\u65AD\u56DE\u590D")))), live && !textOnly && /* @__PURE__ */ React.createElement("meter", { min: "0", max: "1", value: muted ? 0 : level, "aria-label": t("\u9EA6\u514B\u98CE\u8F93\u5165\u97F3\u91CF"), title: t("\u9EA6\u514B\u98CE\u8F93\u5165\u97F3\u91CF") })), (live || phase === "paused") && /* @__PURE__ */ React.createElement("small", { className: "es-footnote" }, t("\u5207\u6362 DSH \u9875\u9762\u4E0D\u4F1A\u7ED3\u675F\u901A\u8BDD\uFF1B\u53EF\u5728\u60AC\u6D6E\u7A97\u9759\u97F3\u3001\u6682\u505C\u6216\u7ED3\u675F\u3002")), !active && /* @__PURE__ */ React.createElement("small", { className: "es-footnote" }, !ready ? t(stateLabel) : settings.hasKey ? t("\u5F00\u59CB\u540E\uFF0C\u9EA6\u514B\u98CE\u97F3\u9891\u4F1A\u53D1\u9001\u81F3\u767E\u70BC\uFF08{region}\uFF09\u3002\u672C\u6B21\u9644\u5E26 {count} \u6761\u804A\u5929\u6458\u5F55\uFF0C\u4EC5\u4F7F\u7528\u4E00\u6B21\uFF1B\u5B57\u5E55\u4FDD\u5B58\u5728\u672C\u673A\u3002", { region: t(settings.region === "sg" ? "\u65B0\u52A0\u5761" : "\u5317\u4EAC"), count: excerpt.length }) : t("\u9700\u8981\u767E\u70BC API Key\uFF1B\u4E0B\u65B9\u5212\u8BCD\u793A\u4F8B\u4E0D\u9700\u8981\u5BC6\u94A5\u3002"), compact && settings.hasKey && /* @__PURE__ */ React.createElement("span", null, " ", t("\u5EFA\u8BAE\u4F69\u6234\u8033\u673A\uFF0C\u53EF\u51CF\u5C11\u5916\u653E\u56DE\u58F0\u3002")), ready && settings.webSearch !== false && settings.webSearchSupported && /* @__PURE__ */ React.createElement("span", { className: "es-search-badge" }, /* @__PURE__ */ React.createElement(Icon, { name: "search", size: 12 }), t("\u8054\u7F51\u641C\u7D22\u5DF2\u5F00\u542F \xB7 \u6309\u9700\u641C\u7D22")))), (active || messages.length > 0) && /* @__PURE__ */ React.createElement("section", { className: "es-card es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "TRANSCRIPT", title: live || phase === "paused" ? "\u5B9E\u65F6\u5B57\u5E55" : "\u672C\u6B21\u5B57\u5E55", aside: live ? /* @__PURE__ */ React.createElement("span", { className: "es-meta" }, t(responding ? "\u6B63\u5728\u63A5\u6536\u56DE\u590D" : "\u7B49\u5F85\u8F93\u5165")) : phase === "paused" ? /* @__PURE__ */ React.createElement("span", { className: "es-meta" }, t("\u5DF2\u6682\u505C")) : null }), /* @__PURE__ */ React.createElement("div", { className: "es-captions", ref: captionBox, onScroll: (e) => {
+      const el = e.currentTarget;
+      follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+    } }, transcript(messages)), (live || phase === "paused") && /* @__PURE__ */ React.createElement("form", { className: "es-inputrow", onSubmit: sendText }, /* @__PURE__ */ React.createElement("input", { "aria-label": t("\u4E5F\u53EF\u4EE5\u8F93\u5165\u82F1\u6587\u2026"), placeholder: phase === "paused" ? t("\u5DF2\u6682\u505C\uFF0C\u70B9\u51FB\u300C\u7EE7\u7EED\u300D\u6062\u590D\u5BF9\u8BDD\u2026") : t("\u4E5F\u53EF\u4EE5\u8F93\u5165\u82F1\u6587\u2026"), value: typing, disabled: phase === "paused", maxLength: 2e3, onChange: (e) => setTyping(e.target.value) }), /* @__PURE__ */ React.createElement("button", { className: "es-btn", disabled: !live || !typing.trim() || !!busy, type: "submit" }, /* @__PURE__ */ React.createElement(Icon, { name: "send" }), t("\u53D1\u9001")))), /* @__PURE__ */ React.createElement("section", { className: "es-card es-sample es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "PHRASE LAB", title: "\u4E92\u52A8\u793A\u4F8B", aside: /* @__PURE__ */ React.createElement("span", { className: "es-label" }, t(compact ? "\u70B9\u8BCD\u67E5\u91CA\u4E49\uFF0C\u5E95\u90E8\u53EF\u4E00\u952E\u6269\u6210\u77ED\u8BED" : "\u70B9\u51FB\u5355\u8BCD\uFF0C\u62D6\u9009\u77ED\u8BED")) }), /* @__PURE__ */ React.createElement("div", { className: "es-quote" }, /* @__PURE__ */ React.createElement(Icon, { name: "quote", size: 22 }), /* @__PURE__ */ React.createElement("p", { lang: "en" }, /* @__PURE__ */ React.createElement(Sentence, { text: SAMPLE, onPick: pick, example: true })), /* @__PURE__ */ React.createElement("button", { className: "es-textbutton", onClick: () => setTranslated(!translated), "aria-expanded": translated }, t(translated ? "\u6536\u8D77\u53C2\u8003\u8BD1\u6587" : "\u5C55\u5F00\u53C2\u8003\u8BD1\u6587"), /* @__PURE__ */ React.createElement(Icon, { name: "chevron", size: 13 })), translated && /* @__PURE__ */ React.createElement("div", { className: "es-translation", lang: "zh" }, "\u8BA9\u6211\u4EEC\u60F3\u60F3\uFF0C\u8BE5\u600E\u4E48\u89E3\u51B3\u8FD9\u4E2A\u95EE\u9898\u3002")), /* @__PURE__ */ React.createElement("div", { className: "es-examples" }, /* @__PURE__ */ React.createElement("span", null, t("\u8BD5\u8BD5\u8FD9\u4E09\u4E2A\u8868\u8FBE")), ["figure out", "address", "issue"].map((w) => /* @__PURE__ */ React.createElement("button", { key: w, type: "button", className: "es-chip", onClick: (e) => pick(w, SAMPLE, e.currentTarget) }, w, /* @__PURE__ */ React.createElement(Icon, { name: "arrow", size: 12 })))))), /* @__PURE__ */ React.createElement("aside", { className: "es-stream" }, /* @__PURE__ */ React.createElement("section", { className: "es-card es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "TOPIC", title: "\u672C\u6B21\u8BDD\u9898", aside: /* @__PURE__ */ React.createElement("span", { className: "es-heading-icon" }, /* @__PURE__ */ React.createElement(Icon, { name: "topic" })) }), /* @__PURE__ */ React.createElement("input", { className: "es-topic-input", "aria-label": t("\u672C\u6B21\u8BDD\u9898"), value: topic, maxLength: 300, disabled: active, onChange: (e) => setTopic(e.target.value), placeholder: t("\u5199\u4E0B\u60F3\u7EC3\u4E60\u7684\u8BDD\u9898") }), /* @__PURE__ */ React.createElement("div", { className: "es-chips" }, ["\u81EA\u7531\u5BF9\u8BDD", "\u5496\u5561\u5E97\u70B9\u5355", "\u5DE5\u4F5C\u6C9F\u901A", "\u65C5\u884C\u95EE\u8DEF"].map((x) => /* @__PURE__ */ React.createElement("button", { type: "button", disabled: active, key: x, className: "es-chip" + ((topic || t("\u81EA\u7531\u5BF9\u8BDD")) === t(x) ? " es-chosen" : ""), "aria-pressed": (topic || t("\u81EA\u7531\u5BF9\u8BDD")) === t(x), onClick: () => setTopic(t(x)) }, t(x)))), /* @__PURE__ */ React.createElement("details", { className: "es-context" }, /* @__PURE__ */ React.createElement("summary", null, /* @__PURE__ */ React.createElement(Icon, { name: "link", size: 15 }), t("\u6DFB\u52A0\u804A\u5929\u6458\u5F55"), !!excerpt.length && /* @__PURE__ */ React.createElement("span", { className: "es-count" }, excerpt.length), /* @__PURE__ */ React.createElement(Icon, { name: "chevron", size: 14 })), /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u4ECE DSH \u804A\u5929\u4E2D\u641C\u7D22\uFF0C\u53EA\u6709\u4F60\u9009\u4E2D\u7684\u6458\u5F55\u4F1A\u4F5C\u4E3A\u672C\u6B21\u8BDD\u9898\u7D20\u6750\u3002")), /* @__PURE__ */ React.createElement("form", { className: "es-inputrow", onSubmit: (e) => {
       e.preventDefault();
       search();
     } }, /* @__PURE__ */ React.createElement("input", { value: query, onChange: (e) => {
@@ -2124,7 +2358,7 @@ ${x.snippet}`;
       setKey("");
       setConfirm("");
       notify(t("\u5DF2\u6E05\u9664\u63D2\u4EF6\u4FDD\u5B58\u7684\u5BC6\u94A5\uFF1B\u73AF\u5883\u5BC6\u94A5\u4ECD\u53EF\u751F\u6548\u3002"));
-    }) }, t("\u786E\u8BA4\u6E05\u9664\u5BC6\u94A5")), /* @__PURE__ */ React.createElement(Btn, { variant: "flat", onClick: () => setConfirm("") }, t("\u53D6\u6D88"))) : /* @__PURE__ */ React.createElement(Btn, { variant: "flat", onClick: () => setConfirm("key") }, t("\u6E05\u9664\u4FDD\u5B58\u7684\u5BC6\u94A5")))))), active && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u7ED3\u675F\u5F53\u524D\u7EC3\u4E60\u540E\u53EF\u4FEE\u6539\u8FDE\u63A5\u3002"))), /* @__PURE__ */ React.createElement("section", { className: "es-card es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "AI LOOKUP", title: "AI \u91CA\u4E49\u6A21\u578B" }), /* @__PURE__ */ React.createElement("p", { className: "es-help es-ai-help" }, t("\u53EA\u5F71\u54CD\u5212\u8BCD AI \u91CA\u4E49\uFF0C\u4E0D\u4F1A\u66F4\u6539\u8BED\u97F3\u8FDE\u63A5\u6216 DSH \u9ED8\u8BA4\u6A21\u578B\u3002\u7EC3\u4E60\u4E2D\u4E5F\u53EF\u4FDD\u5B58\u3002")), /* @__PURE__ */ React.createElement("form", { onSubmit: saveExplainSettings }, /* @__PURE__ */ React.createElement("fieldset", { disabled: !ready || !!busy }, /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u6A21\u578B\u6765\u6E90"), /* @__PURE__ */ React.createElement("select", { value: explainMode, onChange: (e) => changeExplainMode(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "default" }, t("\u8DDF\u968F DSH \u9ED8\u8BA4\u6A21\u578B")), /* @__PURE__ */ React.createElement("option", { value: "manual" }, t("\u624B\u52A8\u6307\u5B9A")))), explainMode === "default" && /* @__PURE__ */ React.createElement(React.Fragment, null, llmCatalogLoading && !llmCatalog && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u6B63\u5728\u8BFB\u53D6 DSH \u9ED8\u8BA4\u6A21\u578B\u2026")), llmCatalog && defaultExplainLabel && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u5F53\u524D DSH \u9ED8\u8BA4\u6A21\u578B\uFF1A{model}", { model: defaultExplainLabel })), llmCatalog && !defaultExplainLabel && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("DSH \u5F53\u524D\u672A\u914D\u7F6E\u9ED8\u8BA4\u6A21\u578B\uFF1B\u8BF7\u9009\u62E9\u624B\u52A8\u6307\u5B9A\u3002"))), explainMode === "manual" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "es-twocol" }, /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("Provider"), /* @__PURE__ */ React.createElement("select", { value: form.explainProvider || "", onChange: (e) => changeExplainProvider(e.target.value) }, !form.explainProvider && /* @__PURE__ */ React.createElement("option", { value: "" }, t(explainProviders.length ? "\u8BF7\u9009\u62E9 Provider" : llmCatalogLoading || !llmCatalog && !llmCatalogError ? "\u6B63\u5728\u8BFB\u53D6\u6A21\u578B\u76EE\u5F55\u2026" : "\u6682\u65E0\u53EF\u9009 Provider")), form.explainProvider && !explainProviders.some((p) => p.id === form.explainProvider) && /* @__PURE__ */ React.createElement("option", { value: form.explainProvider }, t("{value}\uFF08\u5F53\u524D\u8BBE\u7F6E\uFF0C\u672A\u5217\u5728\u76EE\u5F55\u4E2D\uFF09", { value: form.explainProvider })), explainProviders.map((p) => /* @__PURE__ */ React.createElement("option", { key: p.id, value: p.id }, p.name && p.name !== p.id ? `${p.name} \xB7 ${p.id}` : p.id)))), /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u6A21\u578B"), /* @__PURE__ */ React.createElement("select", { value: form.explainModel || "", onChange: (e) => changeExplainModel(e.target.value), disabled: !form.explainProvider }, !form.explainModel && /* @__PURE__ */ React.createElement("option", { value: "" }, t(!form.explainProvider ? "\u8BF7\u5148\u9009\u62E9 Provider" : llmCatalogLoading || !llmCatalog && !llmCatalogError ? "\u6B63\u5728\u8BFB\u53D6\u6A21\u578B\u76EE\u5F55\u2026" : explainModels.length ? "\u8BF7\u9009\u62E9\u6A21\u578B" : "\u6682\u65E0\u53EF\u9009\u6A21\u578B")), form.explainModel && !explainModels.some((m) => m.id === form.explainModel) && /* @__PURE__ */ React.createElement("option", { value: form.explainModel }, t("{value}\uFF08\u5F53\u524D\u8BBE\u7F6E\uFF0C\u672A\u5217\u5728\u76EE\u5F55\u4E2D\uFF09", { value: form.explainModel })), explainModels.map((m) => /* @__PURE__ */ React.createElement("option", { key: m.id, value: m.id }, m.name && m.name !== m.id ? `${m.name} \xB7 ${m.id}` : m.id))))), /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u63A8\u7406\u5F3A\u5EA6"), /* @__PURE__ */ React.createElement("select", { value: form.explainReasoningEffort || "", onChange: (e) => setForm({ ...form, explainReasoningEffort: e.target.value }), disabled: !!currentExplainInfo?.loading }, /* @__PURE__ */ React.createElement("option", { value: "" }, currentExplainInfo?.defaultEffort ? t("\u4F7F\u7528\u6A21\u578B\u9ED8\u8BA4\u503C\uFF08{effort}\uFF09", { effort: currentExplainInfo.defaultEffort }) : t("\u4F7F\u7528\u6A21\u578B\u9ED8\u8BA4\u503C")), explainEfforts.map((e) => /* @__PURE__ */ React.createElement("option", { key: e.id, value: e.id }, e.name && e.name !== e.id ? `${e.name} \xB7 ${e.id}` : e.id)), form.explainReasoningEffort && !explainEfforts.some((e) => e.id === form.explainReasoningEffort) && /* @__PURE__ */ React.createElement("option", { value: form.explainReasoningEffort }, t("{value}\uFF08\u5F53\u524D\u8BBE\u7F6E\uFF0C\u672A\u5217\u5728\u76EE\u5F55\u4E2D\uFF09", { value: form.explainReasoningEffort })))), currentExplainInfo?.loading && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u6B63\u5728\u8BFB\u53D6\u63A8\u7406\u5F3A\u5EA6\u2026")), currentExplainInfo && !currentExplainInfo.loading && !currentExplainInfo.error && explainEfforts.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u6B64\u6A21\u578B\u672A\u63D0\u4F9B\u53EF\u9009\u7684\u63A8\u7406\u5F3A\u5EA6\uFF0C\u5C06\u4F7F\u7528\u6A21\u578B\u9ED8\u8BA4\u503C\u3002")), currentExplainInfo?.error && /* @__PURE__ */ React.createElement("p", { className: "es-help es-ai-error" }, t("\u65E0\u6CD5\u8BFB\u53D6\u6B64\u6A21\u578B\u7684\u63A8\u7406\u5F3A\u5EA6\u9009\u9879\uFF0C\u5C06\u4F7F\u7528\u6A21\u578B\u9ED8\u8BA4\u503C\u3002"))), llmCatalogError && /* @__PURE__ */ React.createElement("p", { className: "es-help es-ai-error" }, t("\u65E0\u6CD5\u8BFB\u53D6 DSH \u6A21\u578B\u76EE\u5F55\uFF1A{error}", { error: llmCatalogError }), " ", /* @__PURE__ */ React.createElement("button", { type: "button", className: "es-textbutton", onClick: loadLlmCatalog }, t("\u91CD\u8BD5"))), /* @__PURE__ */ React.createElement("div", { className: "es-actions" }, /* @__PURE__ */ React.createElement("button", { type: "submit", className: "es-btn es-primary", disabled: !ready || explainMode === "manual" && (!form.explainProvider || !form.explainModel) }, t(busy === "explainSettings" ? "\u6B63\u5728\u4FDD\u5B58\u2026" : "\u4FDD\u5B58 AI \u91CA\u4E49\u8BBE\u7F6E")))))), /* @__PURE__ */ React.createElement("section", { className: "es-card es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "LEARNER PROFILE", title: "\u5B66\u4E60\u6863\u6848" }), /* @__PURE__ */ React.createElement("form", { onSubmit: saveProfile }, /* @__PURE__ */ React.createElement("fieldset", { disabled: !ready || !!busy }, /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u6C34\u5E73"), /* @__PURE__ */ React.createElement("input", { placeholder: t("\u4F8B\u5982\uFF1AB1 / \u4E2D\u7EA7"), value: profile.level || "", onChange: (e) => setProfile({ ...profile, level: e.target.value }), maxLength: 80 })), /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u5B66\u4E60\u76EE\u6807"), /* @__PURE__ */ React.createElement("textarea", { value: profile.goal || "", onChange: (e) => setProfile({ ...profile, goal: e.target.value }), maxLength: 300, placeholder: t("\u4F8B\u5982\uFF1A\u7528\u82F1\u8BED\u4E3B\u6301\u6BCF\u5468\u4F8B\u4F1A") })), /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u7EC3\u4E60\u504F\u597D"), /* @__PURE__ */ React.createElement("textarea", { value: profile.notes || "", onChange: (e) => setProfile({ ...profile, notes: e.target.value }), maxLength: 1e3, placeholder: t("\u4F8B\u5982\uFF1A\u8BF7\u5728\u6211\u8BF4\u5B8C\u540E\u7EA0\u6B63\u65F6\u6001") })), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "es-btn es-primary" }, t(busy === "profile" ? "\u6B63\u5728\u4FDD\u5B58\u2026" : "\u4FDD\u5B58\u5B66\u4E60\u6863\u6848")))), /* @__PURE__ */ React.createElement("label", { className: "es-switchrow" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, t("\u5171\u4EAB\u5B66\u4E60\u8BB0\u5FC6")), /* @__PURE__ */ React.createElement("small", null, t("\u5F00\u542F\u540E\uFF0C\u666E\u901A DSH \u804A\u5929\u4E0E\u53E3\u8BED\u6559\u7EC3\u53EF\u4F7F\u7528\u5B66\u4E60\u6863\u6848\u3001\u8FD1\u671F\u7EC3\u4E60\u548C\u751F\u8BCD\u6765\u8854\u63A5\u5B66\u4E60\u3002"))), /* @__PURE__ */ React.createElement("input", { type: "checkbox", role: "switch", "aria-label": t("\u5171\u4EAB\u5B66\u4E60\u8BB0\u5FC6"), disabled: !ready || !!busy, "aria-checked": shareDraft ?? !!memory.profile.share, checked: shareDraft ?? !!memory.profile.share, onChange: (e) => toggleShare(e.target.checked) })), /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u66F4\u6539\u7ACB\u5373\u4FDD\u5B58\uFF1B\u8FDB\u884C\u4E2D\u7684\u8BED\u97F3\u7EC3\u4E60\u4E0D\u53D8\uFF0C\u4E0B\u6B21\u7EC3\u4E60\u751F\u6548\u3002")), /* @__PURE__ */ React.createElement("p", { className: "es-chat-hint" }, t("\u53EF\u5728\u666E\u901A DSH \u804A\u5929\u4E2D\u95EE\uFF1A\u300C\u6839\u636E\u6211\u7684\u751F\u8BCD\u672C\uFF0C\u51FA\u4E09\u9053\u590D\u4E60\u9898\u3002\u300D"))))), pop && /* @__PURE__ */ React.createElement("div", { className: "es-pop", ref: popEl, role: "dialog", "aria-label": t("\u67E5\u8BCD"), style: placement || { visibility: "hidden" } }, /* @__PURE__ */ React.createElement("div", { className: "es-popheader" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "es-kicker" }, "WORD LENS"), /* @__PURE__ */ React.createElement("h3", { lang: "en" }, pop.word)), /* @__PURE__ */ React.createElement("div", { className: "es-actions" }, /* @__PURE__ */ React.createElement(Btn, { icon: "audio", variant: "icononly", "aria-label": t("\u7CFB\u7EDF\u6717\u8BFB"), title: t("\u7CFB\u7EDF\u6717\u8BFB"), onClick: () => speak(pop.word) }), /* @__PURE__ */ React.createElement(Btn, { icon: "close", variant: "icononly", "aria-label": t("\u5173\u95ED"), onClick: () => dismiss(true) }))), pop.loading && /* @__PURE__ */ React.createElement("progress", { className: "es-progress", "aria-label": t("\u67E5\u8BE2\u4E2D\u2026") }), " ", pop.error && /* @__PURE__ */ React.createElement("div", { className: "es-poperror", role: "alert" }, pop.error, " ", /* @__PURE__ */ React.createElement("button", { className: "es-textbutton", type: "button", onClick: () => lookup(pop.action, pop.word, pop.sentence) }, t("\u91CD\u8BD5"))), pop.result && /* @__PURE__ */ React.createElement("div", { className: "es-definition" }, /* @__PURE__ */ React.createElement("div", { className: "es-meta" }, [pop.result.phonetic, pop.result.lemma && pop.result.lemma !== pop.result.word ? t("\u8BCD\u5143") + ": " + pop.result.lemma : ""].filter(Boolean).join(" \xB7 ")), /* @__PURE__ */ React.createElement("p", null, pop.result.meaning || t("\u672C\u5730\u6682\u672A\u6536\u5F55\u3002\u53EF\u4EE5\u67E5\u8BE2\u5728\u7EBF\u8BCD\u5178\uFF0C\u6216\u4F7F\u7528 AI \u8BED\u5883\u91CA\u4E49\u7ED3\u5408\u539F\u53E5\u89E3\u91CA\u3002")), pop.result.example && /* @__PURE__ */ React.createElement("div", { className: "es-example" }, /* @__PURE__ */ React.createElement("small", null, t("\u4F8B\u53E5")), /* @__PURE__ */ React.createElement("div", { lang: "en" }, pop.result.example), pop.result.translation && /* @__PURE__ */ React.createElement("div", { className: "es-help" }, pop.result.translation)), /* @__PURE__ */ React.createElement("span", { className: "es-source" }, pop.result.source)), /* @__PURE__ */ React.createElement("div", { className: "es-popactions" }, /* @__PURE__ */ React.createElement(Btn, { icon: saved ? "check" : "bookmark", variant: "soft", disabled: !ready || !!busy || saved || pop.loading || !pop.result, onClick: saveWord }, t(saved ? "\u5DF2\u6536\u85CF" : "\u6536\u85CF")), [["lookup", "\u672C\u5730\u91CA\u4E49"], ["online", "\u5728\u7EBF\u8BCD\u5178"], ["explain", "AI \u8BED\u5883\u91CA\u4E49"]].filter(([action]) => pop.action !== action || pop.error).map(([action, label]) => /* @__PURE__ */ React.createElement(Btn, { variant: "flat", key: action, disabled: !ready || pop.loading, onClick: () => lookup(action, pop.word, pop.sentence) }, t(label)))), /* @__PURE__ */ React.createElement("small", { className: "es-disclosure" }, t("\u5728\u7EBF\u67E5\u8BE2\u53EA\u53D1\u9001\u6240\u9009\u8BCD\u8BED\uFF1BAI \u91CA\u4E49\u4F1A\u5C06\u8BCD\u8BED\u548C\u539F\u53E5\u53D1\u9001\u7ED9\u8BBE\u7F6E\u4E2D\u9009\u5B9A\u7684\u6587\u672C\u6A21\u578B\uFF08\u9ED8\u8BA4\u8DDF\u968F DSH\uFF09\u3002"))));
+    }) }, t("\u786E\u8BA4\u6E05\u9664\u5BC6\u94A5")), /* @__PURE__ */ React.createElement(Btn, { variant: "flat", onClick: () => setConfirm("") }, t("\u53D6\u6D88"))) : /* @__PURE__ */ React.createElement(Btn, { variant: "flat", onClick: () => setConfirm("key") }, t("\u6E05\u9664\u4FDD\u5B58\u7684\u5BC6\u94A5")))))), active && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u7ED3\u675F\u5F53\u524D\u7EC3\u4E60\u540E\u53EF\u4FEE\u6539\u8FDE\u63A5\u3002"))), /* @__PURE__ */ React.createElement("section", { className: "es-card es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "AI LOOKUP", title: "AI \u91CA\u4E49\u6A21\u578B" }), /* @__PURE__ */ React.createElement("p", { className: "es-help es-ai-help" }, t("\u53EA\u5F71\u54CD\u5212\u8BCD AI \u91CA\u4E49\uFF0C\u4E0D\u4F1A\u66F4\u6539\u8BED\u97F3\u8FDE\u63A5\u6216 DSH \u9ED8\u8BA4\u6A21\u578B\u3002\u7EC3\u4E60\u4E2D\u4E5F\u53EF\u4FDD\u5B58\u3002")), /* @__PURE__ */ React.createElement("form", { onSubmit: saveExplainSettings }, /* @__PURE__ */ React.createElement("fieldset", { disabled: !ready || !!busy }, /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u6A21\u578B\u6765\u6E90"), /* @__PURE__ */ React.createElement("select", { value: explainMode, onChange: (e) => changeExplainMode(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "default" }, t("\u8DDF\u968F DSH \u9ED8\u8BA4\u6A21\u578B")), /* @__PURE__ */ React.createElement("option", { value: "manual" }, t("\u624B\u52A8\u6307\u5B9A")))), explainMode === "default" && /* @__PURE__ */ React.createElement(React.Fragment, null, llmCatalogLoading && !llmCatalog && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u6B63\u5728\u8BFB\u53D6 DSH \u9ED8\u8BA4\u6A21\u578B\u2026")), llmCatalog && defaultExplainLabel && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u5F53\u524D DSH \u9ED8\u8BA4\u6A21\u578B\uFF1A{model}", { model: defaultExplainLabel })), llmCatalog && !defaultExplainLabel && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("DSH \u5F53\u524D\u672A\u914D\u7F6E\u9ED8\u8BA4\u6A21\u578B\uFF1B\u8BF7\u9009\u62E9\u624B\u52A8\u6307\u5B9A\u3002"))), explainMode === "manual" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "es-twocol" }, /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("Provider"), /* @__PURE__ */ React.createElement("select", { value: form.explainProvider || "", onChange: (e) => changeExplainProvider(e.target.value) }, !form.explainProvider && /* @__PURE__ */ React.createElement("option", { value: "" }, t(explainProviders.length ? "\u8BF7\u9009\u62E9 Provider" : llmCatalogLoading || !llmCatalog && !llmCatalogError ? "\u6B63\u5728\u8BFB\u53D6\u6A21\u578B\u76EE\u5F55\u2026" : "\u6682\u65E0\u53EF\u9009 Provider")), form.explainProvider && !explainProviders.some((p) => p.id === form.explainProvider) && /* @__PURE__ */ React.createElement("option", { value: form.explainProvider }, t("{value}\uFF08\u5F53\u524D\u8BBE\u7F6E\uFF0C\u672A\u5217\u5728\u76EE\u5F55\u4E2D\uFF09", { value: form.explainProvider })), explainProviders.map((p) => /* @__PURE__ */ React.createElement("option", { key: p.id, value: p.id }, p.name && p.name !== p.id ? `${p.name} \xB7 ${p.id}` : p.id)))), /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u6A21\u578B"), /* @__PURE__ */ React.createElement("select", { value: form.explainModel || "", onChange: (e) => changeExplainModel(e.target.value), disabled: !form.explainProvider }, !form.explainModel && /* @__PURE__ */ React.createElement("option", { value: "" }, t(!form.explainProvider ? "\u8BF7\u5148\u9009\u62E9 Provider" : llmCatalogLoading || !llmCatalog && !llmCatalogError ? "\u6B63\u5728\u8BFB\u53D6\u6A21\u578B\u76EE\u5F55\u2026" : explainModels.length ? "\u8BF7\u9009\u62E9\u6A21\u578B" : "\u6682\u65E0\u53EF\u9009\u6A21\u578B")), form.explainModel && !explainModels.some((m) => m.id === form.explainModel) && /* @__PURE__ */ React.createElement("option", { value: form.explainModel }, t("{value}\uFF08\u5F53\u524D\u8BBE\u7F6E\uFF0C\u672A\u5217\u5728\u76EE\u5F55\u4E2D\uFF09", { value: form.explainModel })), explainModels.map((m) => /* @__PURE__ */ React.createElement("option", { key: m.id, value: m.id }, m.name && m.name !== m.id ? `${m.name} \xB7 ${m.id}` : m.id))))), /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u63A8\u7406\u5F3A\u5EA6"), /* @__PURE__ */ React.createElement("select", { value: form.explainReasoningEffort || "", onChange: (e) => setForm({ ...form, explainReasoningEffort: e.target.value }), disabled: !!currentExplainInfo?.loading }, /* @__PURE__ */ React.createElement("option", { value: "" }, currentExplainInfo?.defaultEffort ? t("\u4F7F\u7528\u6A21\u578B\u9ED8\u8BA4\u503C\uFF08{effort}\uFF09", { effort: currentExplainInfo.defaultEffort }) : t("\u4F7F\u7528\u6A21\u578B\u9ED8\u8BA4\u503C")), explainEfforts.map((e) => /* @__PURE__ */ React.createElement("option", { key: e.id, value: e.id }, e.name && e.name !== e.id ? `${e.name} \xB7 ${e.id}` : e.id)), form.explainReasoningEffort && !explainEfforts.some((e) => e.id === form.explainReasoningEffort) && /* @__PURE__ */ React.createElement("option", { value: form.explainReasoningEffort }, t("{value}\uFF08\u5F53\u524D\u8BBE\u7F6E\uFF0C\u672A\u5217\u5728\u76EE\u5F55\u4E2D\uFF09", { value: form.explainReasoningEffort })))), currentExplainInfo?.loading && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u6B63\u5728\u8BFB\u53D6\u63A8\u7406\u5F3A\u5EA6\u2026")), currentExplainInfo && !currentExplainInfo.loading && !currentExplainInfo.error && explainEfforts.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u6B64\u6A21\u578B\u672A\u63D0\u4F9B\u53EF\u9009\u7684\u63A8\u7406\u5F3A\u5EA6\uFF0C\u5C06\u4F7F\u7528\u6A21\u578B\u9ED8\u8BA4\u503C\u3002")), currentExplainInfo?.error && /* @__PURE__ */ React.createElement("p", { className: "es-help es-ai-error" }, t("\u65E0\u6CD5\u8BFB\u53D6\u6B64\u6A21\u578B\u7684\u63A8\u7406\u5F3A\u5EA6\u9009\u9879\uFF0C\u5C06\u4F7F\u7528\u6A21\u578B\u9ED8\u8BA4\u503C\u3002"))), llmCatalogError && /* @__PURE__ */ React.createElement("p", { className: "es-help es-ai-error" }, t("\u65E0\u6CD5\u8BFB\u53D6 DSH \u6A21\u578B\u76EE\u5F55\uFF1A{error}", { error: llmCatalogError }), " ", /* @__PURE__ */ React.createElement("button", { type: "button", className: "es-textbutton", onClick: loadLlmCatalog }, t("\u91CD\u8BD5"))), /* @__PURE__ */ React.createElement("div", { className: "es-actions" }, /* @__PURE__ */ React.createElement("button", { type: "submit", className: "es-btn es-primary", disabled: !ready || explainMode === "manual" && (!form.explainProvider || !form.explainModel) }, t(busy === "explainSettings" ? "\u6B63\u5728\u4FDD\u5B58\u2026" : "\u4FDD\u5B58 AI \u91CA\u4E49\u8BBE\u7F6E")))))), /* @__PURE__ */ React.createElement("section", { className: "es-card es-pad" }, /* @__PURE__ */ React.createElement(Head, { over: "LEARNER PROFILE", title: "\u5B66\u4E60\u6863\u6848" }), /* @__PURE__ */ React.createElement("form", { onSubmit: saveProfile }, /* @__PURE__ */ React.createElement("fieldset", { disabled: !ready || !!busy }, /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u6C34\u5E73"), /* @__PURE__ */ React.createElement("input", { placeholder: t("\u4F8B\u5982\uFF1AB1 / \u4E2D\u7EA7"), value: profile.level || "", onChange: (e) => setProfile({ ...profile, level: e.target.value }), maxLength: 80 })), /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u5B66\u4E60\u76EE\u6807"), /* @__PURE__ */ React.createElement("textarea", { value: profile.goal || "", onChange: (e) => setProfile({ ...profile, goal: e.target.value }), maxLength: 300, placeholder: t("\u4F8B\u5982\uFF1A\u7528\u82F1\u8BED\u4E3B\u6301\u6BCF\u5468\u4F8B\u4F1A") })), /* @__PURE__ */ React.createElement("label", { className: "es-field" }, t("\u7EC3\u4E60\u504F\u597D"), /* @__PURE__ */ React.createElement("textarea", { value: profile.notes || "", onChange: (e) => setProfile({ ...profile, notes: e.target.value }), maxLength: 1e3, placeholder: t("\u4F8B\u5982\uFF1A\u8BF7\u5728\u6211\u8BF4\u5B8C\u540E\u7EA0\u6B63\u65F6\u6001") })), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "es-btn es-primary" }, t(busy === "profile" ? "\u6B63\u5728\u4FDD\u5B58\u2026" : "\u4FDD\u5B58\u5B66\u4E60\u6863\u6848")))), /* @__PURE__ */ React.createElement("label", { className: "es-switchrow" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, t("\u5171\u4EAB\u5B66\u4E60\u8BB0\u5FC6")), /* @__PURE__ */ React.createElement("small", null, t("\u5F00\u542F\u540E\uFF0C\u666E\u901A DSH \u804A\u5929\u4E0E\u53E3\u8BED\u6559\u7EC3\u53EF\u4F7F\u7528\u5B66\u4E60\u6863\u6848\u3001\u8FD1\u671F\u7EC3\u4E60\u548C\u751F\u8BCD\u6765\u8854\u63A5\u5B66\u4E60\u3002"))), /* @__PURE__ */ React.createElement("input", { type: "checkbox", role: "switch", "aria-label": t("\u5171\u4EAB\u5B66\u4E60\u8BB0\u5FC6"), disabled: !ready || !!busy, "aria-checked": shareDraft ?? !!memory.profile.share, checked: shareDraft ?? !!memory.profile.share, onChange: (e) => toggleShare(e.target.checked) })), /* @__PURE__ */ React.createElement("p", { className: "es-help" }, t("\u66F4\u6539\u7ACB\u5373\u4FDD\u5B58\uFF1B\u8FDB\u884C\u4E2D\u7684\u8BED\u97F3\u7EC3\u4E60\u4E0D\u53D8\uFF0C\u4E0B\u6B21\u7EC3\u4E60\u751F\u6548\u3002")), /* @__PURE__ */ React.createElement("p", { className: "es-chat-hint" }, t("\u53EF\u5728\u666E\u901A DSH \u804A\u5929\u4E2D\u95EE\uFF1A\u300C\u6839\u636E\u6211\u7684\u751F\u8BCD\u672C\uFF0C\u51FA\u4E09\u9053\u590D\u4E60\u9898\u3002\u300D"))))), pop && compact && /* @__PURE__ */ React.createElement("div", { className: "es-sheet-backdrop", "aria-hidden": "true", onPointerDown: () => dismiss() }), pop && /* @__PURE__ */ React.createElement("div", { className: "es-pop" + (compact ? " es-pop-sheet" : ""), ref: popEl, role: "dialog", "aria-modal": compact || void 0, "aria-label": t("\u67E5\u8BCD"), style: compact ? void 0 : placement || { visibility: "hidden" } }, compact && /* @__PURE__ */ React.createElement("div", { className: "es-sheet-handle", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("div", { className: "es-popheader" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "es-kicker" }, "WORD LENS"), /* @__PURE__ */ React.createElement("h3", { lang: "en" }, pop.word)), /* @__PURE__ */ React.createElement("div", { className: "es-actions" }, /* @__PURE__ */ React.createElement(Btn, { icon: "audio", variant: "icononly", "aria-label": t("\u7CFB\u7EDF\u6717\u8BFB"), title: t("\u7CFB\u7EDF\u6717\u8BFB"), onClick: () => speak(pop.word) }), /* @__PURE__ */ React.createElement(Btn, { icon: "close", variant: "icononly", "aria-label": t("\u5173\u95ED"), onClick: () => dismiss(true) }))), popExpand && (popExpand.canPrev || popExpand.canNext || popExpand.canReset) && /* @__PURE__ */ React.createElement("div", { className: "es-phrase-expand" }, popExpand.canPrev && /* @__PURE__ */ React.createElement("button", { type: "button", className: "es-chip", disabled: pop.loading, "aria-label": `${t("\u52A0\u524D\u8BCD")} ${popExpand.prevWord}`, onClick: () => expandPop("prev") }, "\u2190 +", popExpand.prevWord), popExpand.canNext && /* @__PURE__ */ React.createElement("button", { type: "button", className: "es-chip", disabled: pop.loading, "aria-label": `${t("\u52A0\u540E\u8BCD")} ${popExpand.nextWord}`, onClick: () => expandPop("next") }, "+", popExpand.nextWord, " \u2192"), popExpand.canReset && /* @__PURE__ */ React.createElement("button", { type: "button", className: "es-textbutton", disabled: pop.loading, onClick: () => expandPop("reset") }, t("\u91CD\u7F6E\u9009\u8BCD"))), pop.loading && /* @__PURE__ */ React.createElement("progress", { className: "es-progress", "aria-label": t("\u67E5\u8BE2\u4E2D\u2026") }), " ", pop.error && /* @__PURE__ */ React.createElement("div", { className: "es-poperror", role: "alert" }, pop.error, " ", /* @__PURE__ */ React.createElement("button", { className: "es-textbutton", type: "button", onClick: () => lookup(pop.action, pop.word, pop.sentence) }, t("\u91CD\u8BD5"))), pop.result && /* @__PURE__ */ React.createElement("div", { className: "es-definition" }, /* @__PURE__ */ React.createElement("div", { className: "es-meta" }, [pop.result.phonetic, pop.result.lemma && pop.result.lemma !== pop.result.word ? t("\u8BCD\u5143") + ": " + pop.result.lemma : ""].filter(Boolean).join(" \xB7 ")), /* @__PURE__ */ React.createElement("p", null, pop.result.meaning || t("\u672C\u5730\u6682\u672A\u6536\u5F55\u3002\u53EF\u4EE5\u67E5\u8BE2\u5728\u7EBF\u8BCD\u5178\uFF0C\u6216\u4F7F\u7528 AI \u8BED\u5883\u91CA\u4E49\u7ED3\u5408\u539F\u53E5\u89E3\u91CA\u3002")), pop.result.example && /* @__PURE__ */ React.createElement("div", { className: "es-example" }, /* @__PURE__ */ React.createElement("small", null, t("\u4F8B\u53E5")), /* @__PURE__ */ React.createElement("div", { lang: "en" }, pop.result.example), pop.result.translation && /* @__PURE__ */ React.createElement("div", { className: "es-help" }, pop.result.translation)), /* @__PURE__ */ React.createElement("span", { className: "es-source" }, pop.result.source)), /* @__PURE__ */ React.createElement("div", { className: "es-popactions" }, /* @__PURE__ */ React.createElement(Btn, { icon: saved ? "check" : "bookmark", variant: "soft", disabled: !ready || !!busy || saved || pop.loading || !pop.result, onClick: saveWord }, t(saved ? "\u5DF2\u6536\u85CF" : "\u6536\u85CF")), [["lookup", "\u672C\u5730\u91CA\u4E49"], ["online", "\u5728\u7EBF\u8BCD\u5178"], ["explain", "AI \u8BED\u5883\u91CA\u4E49"]].filter(([action]) => pop.action !== action || pop.error).map(([action, label]) => /* @__PURE__ */ React.createElement(Btn, { variant: "flat", key: action, disabled: !ready || pop.loading, onClick: () => lookup(action, pop.word, pop.sentence) }, t(label)))), /* @__PURE__ */ React.createElement("small", { className: "es-disclosure" }, t("\u5728\u7EBF\u67E5\u8BE2\u53EA\u53D1\u9001\u6240\u9009\u8BCD\u8BED\uFF1BAI \u91CA\u4E49\u4F1A\u5C06\u8BCD\u8BED\u548C\u539F\u53E5\u53D1\u9001\u7ED9\u8BBE\u7F6E\u4E2D\u9009\u5B9A\u7684\u6587\u672C\u6A21\u578B\uFF08\u9ED8\u8BA4\u8DDF\u968F DSH\uFF09\u3002"))));
   }
   return { Page, Overlay };
 }

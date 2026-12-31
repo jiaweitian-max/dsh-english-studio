@@ -32,7 +32,8 @@ async function createMemory(ctx, dictionary) {
     global:{ schema:store, initial:blank() } });
   let tail = Promise.resolve();
   const run = fn => { const result = tail.then(fn); tail = result.then(()=>{},()=>{}); return result; };
-  ctx.effect(() => async () => { await tail; await domain.close(); });
+  const listeners = new Set();
+  ctx.effect(() => async () => { listeners.clear(); await tail; await domain.close(); });
   function requireShared(state) { if (!state.profile.share) throw Error('学习记忆共享已关闭；请在英语工作台设置中手动开启。'); }
 
   // Writes run in one queue, including the consent check for model-originated
@@ -71,6 +72,7 @@ async function createMemory(ctx, dictionary) {
     const size = bytes(next);
     if (!revokeOnly && size > MAX_BYTES && size >= bytes(state)) throw Error('学习档案空间已满（8 MiB）。旧记录未删除，请先在工作台手动清理后重试。');
     await domain.global.set(next);
+    for (const fn of [...listeners]) { try { fn(structuredClone(next)); } catch {} }
     return next;
   }
 
@@ -78,7 +80,7 @@ async function createMemory(ctx, dictionary) {
     query = parse(text(150), query);
     if (!query) return [];
     const engine = ctx.get('sessionSearch');
-    if (!engine) throw Error('DSH 聊天历史检索服务未启用。');
+    if (!engine) throw Error('当前 DSH 版本或配置未启用聊天历史检索，可直接输入想练习的话题。');
     const caps = engine.capabilities();
     const fields = ['title','prompt','response'].filter(f => caps.indexedFields.includes(f));
     const limit = Math.min(8, caps.maxLimit);
@@ -134,6 +136,8 @@ async function createMemory(ctx, dictionary) {
   });
 
   return { get:() => run(() => structuredClone(domain.global.get())),
-    update:(op,p) => run(async () => structuredClone(await change(op,p))), search, prompt };
+    update:(op,p) => run(async () => structuredClone(await change(op,p))),
+    subscribe(fn) { if (typeof fn !== 'function') return () => {}; listeners.add(fn); return () => listeners.delete(fn); },
+    search, prompt };
 }
 module.exports = {createMemory};

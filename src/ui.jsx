@@ -1,6 +1,7 @@
 import css from './studio.css';
 import {createCall,showFloatingCall} from './call.js';
 import {makeFloating} from './floating.jsx';
+import {WORD_PATTERN,tokenizeSentence,expansionOptions,expandRange,findRangeForPhrase} from './phrase.js';
 import timing from '../turn-timing.cjs';
 import voiceData from '../voices-data.cjs';
 
@@ -12,8 +13,6 @@ const explainModeFor = s => s?.explainProvider && s?.explainModel ? 'manual' : '
 const modelSupportsSearch = model => /^qwen(?:3\.5-omni-(?:flash|plus)|3\.8-omni-flash)-realtime(?:-[\d-]+)?$/i.test(model.trim());
 const sourceHref = value => {try{const url=new URL(value);return (url.protocol==='https:'||url.protocol==='http:')&&!url.username&&!url.password?url.href:null;}catch{return null;}};
 const EMPTY = {profile:{level:'', goal:'', notes:'', share:false}, words:[], sessions:[]};
-const wordsPattern = /([A-Za-z]+(?:[’'-][A-Za-z]+)*)/g;
-const wordPattern = /^[A-Za-z]+(?:[’'-][A-Za-z]+)*$/;
 const clock = n => `${Math.floor(Math.max(0,n)/60)}:${String(Math.floor(Math.max(0,n)%60)).padStart(2,'0')}`;
 const describe = e => String(e?.message || e || '').slice(0,900);
 const copy = {
@@ -41,12 +40,13 @@ const copy = {
   'AI 释义模型':'AI lookup model', '只影响划词 AI 释义，不会更改语音连接或 DSH 默认模型。练习中也可保存。':'Affects only AI word lookups. It does not change the voice connection or your DSH default model. You can save it during practice.', '模型来源':'Model source', '跟随 DSH 默认模型':'Follow DSH default model', '手动指定':'Choose manually', '当前 DSH 默认模型：{model}':'Current DSH default: {model}', 'DSH 当前未配置默认模型；请选择手动指定。':'DSH has no default model configured. Choose a model manually.', '正在读取 DSH 默认模型…':'Reading the DSH default model…', '无法读取 DSH 模型目录：{error}':'Could not read the DSH model catalog: {error}', 'Provider':'Provider', '请选择 Provider':'Choose a provider', '请选择模型':'Choose a model', '请选择 AI 释义的 Provider 和模型。':'Choose a provider and model for AI lookup.', '暂无可选 Provider':'No providers available', '暂无可选模型':'No models available', '请先选择 Provider':'Choose a provider first', '正在读取模型目录…':'Reading the model catalog…', '{value}（当前设置，未列在目录中）':'{value} (saved, not listed)', '推理强度':'Reasoning effort', '使用模型默认值':'Use the model default', '使用模型默认值（{effort}）':'Use the model default ({effort})', '正在读取推理强度…':'Reading reasoning efforts…', '此模型未提供可选的推理强度，将使用模型默认值。':'This model exposes no selectable reasoning efforts; the model default will be used.', '无法读取此模型的推理强度选项，将使用模型默认值。':'Could not read this model’s reasoning efforts; the model default will be used.', '保存 AI 释义设置':'Save AI lookup settings', 'AI 释义设置已保存。':'AI lookup settings saved.',
   '学习档案':'Learning profile', '水平':'Level', '例如：B1 / 中级':'e.g. B1 / intermediate', '学习目标':'Learning goal', '例如：用英语主持每周例会':'e.g. Lead a weekly meeting in English', '练习偏好':'Preferences', '例如：请在我说完后纠正时态':'e.g. Correct my tenses after I finish speaking', '共享学习记忆':'Share learning memory', '开启后，普通 DSH 聊天与口语教练可使用学习档案、近期练习和生词来衔接学习。':'When enabled, DSH chats and the speaking coach can use your profile, recent practice and saved words for continuity.', '保存学习档案':'Save profile', '学习档案已保存。':'Profile saved.', '正在保存…':'Saving…', '已保存到生词本。':'Saved to Wordbook.', '已删除。':'Deleted.', '练习已结束。':'Practice ended.', '语音连接已关闭。':'Voice connection closed.', '本机服务不可用，请重连。':'Local service unavailable. Please reconnect.', '未能启动麦克风。请检查浏览器权限和输入设备。':'Could not start the microphone. Check site permissions and your input device.', '话题素材已达上限，请先移除一条。':'Excerpt limit reached. Remove one before adding another.', '语音连接超时，请检查地域、模型和网络后重试。':'Voice connection timed out. Check the region, model and network.', '搜索中…':'Searching…', '状态':'Status', '搜索结果':'Search results', '等待输入':'Ready for input', '打开练习':'Open practice', '系统朗读':'System speech', '准备连接':'Getting ready', '查看释义':'Look up', '工作台导航':'Studio navigation', '确认清除密钥':'Confirm clear', '麦克风输入音量':'Microphone input level', '正在接收回复':'Receiving a reply', '语音需要麦克风权限。':'Voice practice needs microphone permission.', '开始前可更改':'Editable before practice', '文字已发送。':'Message sent.',
   '已暂停':'Paused', '暂停':'Pause', '继续练习':'Resume practice', '已暂停：麦克风、播放与计时已停止，话题上下文保留中。点「继续练习」接着刚才的话题聊。':'Paused: microphone, playback and timer are stopped while conversation context is kept. Choose Resume to continue where you left off.', '已暂停，点击「继续」恢复对话…':'Paused. Choose Resume to continue…'
+  ,'无麦文字练习':'Listen & type', '无麦模式':'Listen & type', '改用无麦文字练习':'Try Listen & type', '无麦模式：外教照常语音回复，请在下方打字或用手机键盘语音输入。':'Listen & type: your partner speaks aloud; reply below by typing or using keyboard dictation.', '输入文字':'Type', '收起键盘':'Hide input', '重置选词':'Reset', '加前词':'Add previous word', '加后词':'Add next word', '点词查释义，底部可一键扩成短语':'Tap a word to look up, then expand into a phrase', '建议佩戴耳机，可减少外放回声。':'Headphones recommended to reduce speaker echo.'
 };
 const ids = Object.fromEntries(Object.keys(copy).map((s,i)=>[s,`page_${i}`]));
 const D = {
   mark:'M3 12h3l2-6 3 13 3-15 3 12 2-5h2', mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11v1a7 7 0 0 0 14 0v-1 M12 19v3m-3 0h6', mute:'M3 3l18 18 M9 5a3 3 0 0 1 6 0v6 M9 9v3a3 3 0 0 0 5 2 M5 11v1a7 7 0 0 0 12 5 M19 11v1 M12 19v3m-3 0h6',
   book:'M3 5.5c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5v14c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z M12 6v14', history:'M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l3 2', tune:'M3 6h7m5 0h6 M3 12h2m5 0h11 M3 18h10m5 0h3 M10 4v4m-5 2v4m8 2v4',
-  arrow:'M4 12h15m-6-6 6 6-6 6', back:'M20 12H5m6 6-6-6 6-6', chevron:'m6 9 6 6 6-6', close:'m6 6 12 12M18 6 6 18', audio:'m3 9 4 0 5-4v14l-5-4H3z M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12', bookmark:'M6 3h12v18l-6-4-6 4z', check:'m4 12 5 5L20 6', quote:'M4 7h6v7l-4 4m8-11h6v7l-4 4', topic:'M3 4h18v13H9l-5 4v-4H3z M7 8h10m-10 4h7', search:'M16 10A6 6 0 1 1 4 10a6 6 0 0 1 12 0z M15 15l6 6', stop:'M6 6h12v12H6z', send:'M3 3l18 9-18 9 3-9z M6 12h15', link:'m9 15 6-6 M6 10l-1 1a4 4 0 0 0 6 6l2-2 M11 9l2-2a4 4 0 0 1 6 6l-1 1', trash:'M3 6h18m-16 0 1 15h12l1-15M9 6V3h6v3m-5 4v7m4-7v7', key:'M13 10a5 5 0 1 0-4 4l3 3h3v3h5v-4z M6.5 7.5h.2', lock:'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3', library:'M4 4h4v16H4z M11 4v16 M15 5l3-1 4 15-3 1z', headphones:'M3 14v-3a9 9 0 0 1 18 0v3 M3 12h4v8H4a1 1 0 0 1-1-1z M21 12h-4v8h3a1 1 0 0 0 1-1z', plus:'M12 5v14M5 12h14', pause:'M8.5 5.5v13m7-13v13', play:'M8 5.5 19 12 8 18.5z'
+  arrow:'M4 12h15m-6-6 6 6-6 6', back:'M20 12H5m6 6-6-6 6-6', chevron:'m6 9 6 6 6-6', close:'m6 6 12 12M18 6 6 18', audio:'m3 9 4 0 5-4v14l-5-4H3z M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12', bookmark:'M6 3h12v18l-6-4-6 4z', check:'m4 12 5 5L20 6', quote:'M4 7h6v7l-4 4m8-11h6v7l-4 4', topic:'M3 4h18v13H9l-5 4v-4H3z M7 8h10m-10 4h7', search:'M16 10A6 6 0 1 1 4 10a6 6 0 0 1 12 0z M15 15l6 6', stop:'M6 6h12v12H6z', send:'M3 3l18 9-18 9 3-9z M6 12h15', link:'m9 15 6-6 M6 10l-1 1a4 4 0 0 0 6 6l2-2 M11 9l2-2a4 4 0 0 1 6 6l-1 1', trash:'M3 6h18m-16 0 1 15h12l1-15M9 6V3h6v3m-5 4v7m4-7v7', key:'M13 10a5 5 0 1 0-4 4l3 3h3v3h5v-4z M6.5 7.5h.2', lock:'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3', library:'M4 4h4v16H4z M11 4v16 M15 5l3-1 4 15-3 1z', headphones:'M3 14v-3a9 9 0 0 1 18 0v3 M3 12h4v8H4a1 1 0 0 1-1-1z M21 12h-4v8h3a1 1 0 0 0 1-1z', plus:'M12 5v14M5 12h14', pause:'M8.5 5.5v13m7-13v13', play:'M8 5.5 19 12 8 18.5z', keyboard:'M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8'
 };
 
 export function makeStudio(React,ctx,panelId) {
@@ -65,7 +65,7 @@ export function makeStudio(React,ctx,panelId) {
     const state=useSyncExternalStore(call.subscribe,call.getSnapshot);
     useSyncExternalStore(subscribeLocale,localeSnapshot);
     if(!showFloatingCall(visible,state))return null;
-    return <Floating key={state.callVersion} phase={state.phase} muted={state.muted} messages={state.messages} elapsed={state.elapsed} responding={state.responding} onMute={call.mute} onPause={call.pause} onResume={call.resume} onEnd={call.end} error={state.callError} notice={!state.notice?.err?state.notice?.text:undefined} onRetry={state.saveFailed&&state.phase==='idle'?call.retrySave:undefined} onDismiss={call.dismissNotice} onReturn={()=>ctx.layout.selectPanel(panelId)}/>;
+    return <Floating key={state.callVersion} phase={state.phase} inputMode={state.inputMode} muted={state.muted} messages={state.messages} elapsed={state.elapsed} responding={state.responding} onMute={call.mute} onPause={call.pause} onResume={call.resume} onEnd={call.end} error={state.callError} notice={!state.notice?.err?state.notice?.text:undefined} onRetry={state.saveFailed&&state.phase==='idle'?call.retrySave:undefined} onDismiss={call.dismissNotice} onReturn={()=>ctx.layout.selectPanel(panelId)}/>;
   }
   const date = at => {const d=new Date(at);return Number.isFinite(+d)?d.toLocaleString(loc?.getLocale()?.active || 'zh',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';};
   function Icon({name,size=17}){return <svg className="es-icon" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={D[name]}/></svg>}
@@ -75,34 +75,37 @@ export function makeStudio(React,ctx,panelId) {
   const selectionHandlers=new WeakMap();
   const Sentence=React.memo(function Sentence({text,onPick,example=false}) {
     const ref=useRef(null), last=useRef(null);
-    const parts=String(text||'').split(wordsPattern), first=parts.findIndex(w=>wordPattern.test(w));
+    const {parts,partToWord}=tokenizeSentence(text), first=parts.findIndex(w=>WORD_PATTERN.test(w));
     function selected() {
       const root=ref.current,s=root?.ownerDocument.getSelection();if(!s || s.isCollapsed || !s.rangeCount)return false;
       const r=s.getRangeAt(0); if(!root.contains(r.startContainer)||!root.contains(r.endContainer))return false;
       const value=s.toString().trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,'').trim();
       if(!value || value.length>100 || !/^[a-z]+(?:[ ’'-][a-z]+)*$/i.test(value))return false;
       const stamp=`${value}:${r.startOffset}:${r.endOffset}`;if(last.current===stamp)return true;
-      last.current=stamp;onPick(value,text,r.cloneRange());return true;
+      last.current=stamp;onPick(value,text,r.cloneRange(),findRangeForPhrase(text,value));return true;
     }
     useLayoutEffect(()=>{const el=ref.current;if(!el)return;selectionHandlers.set(el,{selected,clear:()=>{last.current=null;}});return()=>selectionHandlers.delete(el);},[text,onPick]);
-    return <span className={'es-sentence'+(example?' es-example-text':'')} ref={ref} onPointerUp={selected} onKeyUp={e=>{if(e.shiftKey)selected();}}>{parts.map((w,i)=>wordPattern.test(w)?<span key={i} className={'es-word'+(example&&['figure','out','address','issue'].includes(w)?' es-ink':'')} role="button" tabIndex={i===first?0:-1} title={`${t('查看释义')} · ${w}`} onClick={e=>{if(!selected())onPick(w,text,e.currentTarget);}} onKeyDown={e=>{if(e.shiftKey)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick(w,text,e.currentTarget);}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const all=Array.from(ref.current.querySelectorAll('[role=button]'));const n=all.indexOf(e.currentTarget)+(e.key==='ArrowRight'?1:-1);all[n]?.focus();}}}>{w}</span>:<React.Fragment key={i}>{w}</React.Fragment>)}</span>;
+    return <span className={'es-sentence'+(example?' es-example-text':'')} ref={ref} onPointerUp={selected} onKeyUp={e=>{if(e.shiftKey)selected();}}>{parts.map((w,i)=>{if(!WORD_PATTERN.test(w))return <React.Fragment key={i}>{w}</React.Fragment>;const wi=partToWord.get(i),range=wi===undefined?null:{start:wi,end:wi,originStart:wi,originEnd:wi};return <span key={i} className={'es-word'+(example&&['figure','out','address','issue'].includes(w)?' es-ink':'')} role="button" tabIndex={i===first?0:-1} title={`${t('查看释义')} · ${w}`} onClick={e=>{if(!selected())onPick(w,text,e.currentTarget,range);}} onKeyDown={e=>{if(e.shiftKey)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick(w,text,e.currentTarget,range);}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const all=Array.from(ref.current.querySelectorAll('[role=button]'));const n=all.indexOf(e.currentTarget)+(e.key==='ArrowRight'?1:-1);all[n]?.focus();}}}>{w}</span>;})}</span>;
   });
 
   function Page(){
     const [,rerender]=useState(0);useEffect(()=>loc?.subscribe(()=>rerender(n=>n+1)),[]);
     const root=useRef(null), popEl=useRef(null), anchor=useRef(null);
     const alive=useRef(false), lookupTicket=useRef(0), searchTicket=useRef(0);
-    const {link,memory,settings,phase,messages,responding,elapsed,level,muted,notice,saveFailed}=useSyncExternalStore(call.subscribe,call.getSnapshot);
+    const {link,memory,settings,phase,inputMode,messages,responding,elapsed,level,muted,notice,saveFailed}=useSyncExternalStore(call.subscribe,call.getSnapshot);
     const {req,notify,end,mute,interrupt,pause,resume,speak,retrySave}=call;
     const setSettings=settings=>call.patch({settings});
     const [tab,setTab]=useState('practice'), [typing,setTyping]=useState('');
     const [topic,setTopic]=useState(''), [query,setQuery]=useState(''), [results,setResults]=useState(null), [searching,setSearching]=useState(false), [excerpt,setExcerpt]=useState([]);
     const [pop,setPop]=useState(null), [placement,setPlacement]=useState(null), [translated,setTranslated]=useState(false);
+    const [compact,setCompact]=useState(()=>typeof window!=='undefined'&&window.innerWidth<=600);
+    const [composerOpen,setComposerOpen]=useState(false);
     const [filter,setFilter]=useState(''), [review,setReview]=useState(''), [confirm,setConfirm]=useState(''), [form,setForm]=useState(settings), [key,setKey]=useState(''), [profile,setProfile]=useState(memory.profile), [busy,setBusy]=useState('');
     const [llmCatalog,setLlmCatalog]=useState(null), [llmCatalogError,setLlmCatalogError]=useState(''), [llmCatalogLoading,setLlmCatalogLoading]=useState(false);
     const [explainMode,setExplainMode]=useState(explainModeFor(settings)), [explainInfo,setExplainInfo]=useState(null);
     const catalogTicket=useRef(0), explainInfoTicket=useRef(0);
-    const active=phase!=='idle', live=phase==='live', ready=link==='ok', busyRef=useRef('');
+    const active=phase!=='idle', live=phase==='live', textOnly=inputMode==='text', ready=link==='ok', busyRef=useRef('');
+    const mobileCallMode=compact&&tab==='practice'&&active;
     const [officialVoices,setOfficialVoices]=useState(null);
     const modelForVoices=form.model.trim(), voiceKey=`${form.region}:${modelForVoices}`;
     const voiceCatalog=officialVoices?.key===voiceKey?officialVoices:{...voicesFor(modelForVoices,form.region),source:'builtin'};
@@ -176,14 +179,35 @@ export function makeStudio(React,ctx,panelId) {
     useEffect(()=>{if(ready){const saved=call.getSnapshot();setForm(saved.settings);setProfile(saved.memory.profile);setExplainMode(explainModeFor(saved.settings));}},[ready]);
     useEffect(()=>{const saved=call.getSnapshot();if(saved.link==='ok'&&saved.phase==='idle')call.refresh().catch(()=>{});},[]);
     useEffect(()=>{if(live){setExcerpt([]);setResults(null);setQuery('');}},[live]);
+    useEffect(()=>{if(!active)setComposerOpen(false);else if(textOnly)setComposerOpen(true);},[active,textOnly]);
+    useEffect(()=>{
+      const el=root.current;if(!el)return;
+      const updateSize=()=>{const w=el.clientWidth||el.ownerDocument.defaultView?.innerWidth||0;setCompact(w>0&&w<=600);};
+      updateSize();
+      const ro=typeof ResizeObserver==='function'?new ResizeObserver(updateSize):null;
+      ro?.observe(el);
+      const win=el.ownerDocument.defaultView;win?.addEventListener('resize',updateSize);
+      return()=>{ro?.disconnect();win?.removeEventListener('resize',updateSize);};
+    },[]);
+    useEffect(()=>{
+      const el=root.current,win=el?.ownerDocument?.defaultView,vv=win?.visualViewport;
+      if(!el||!vv||!mobileCallMode){el?.style.removeProperty('--es-vvh');return;}
+      const sync=()=>{
+        el.style.setProperty('--es-vvh',`${Math.round(vv.height)}px`);
+        if(follow.current&&captionBox.current&&!pop)captionBox.current.scrollTop=captionBox.current.scrollHeight;
+      };
+      sync();
+      vv.addEventListener('resize',sync);
+      return()=>{vv.removeEventListener('resize',sync);el.style.removeProperty('--es-vvh');};
+    },[mobileCallMode,pop]);
     const captionBox=useRef(null), follow=useRef(true);
-    useLayoutEffect(()=>{const el=captionBox.current;if(follow.current&&el&&!pop)el.scrollTop=el.scrollHeight;},[messages,tab]);
+    useLayoutEffect(()=>{const el=captionBox.current;if(follow.current&&el&&!pop)el.scrollTop=el.scrollHeight;},[messages,tab,mobileCallMode,composerOpen]);
     useEffect(()=>{const panel=root.current,doc=panel.ownerDocument;let timer,previous=null;
       function changed(){clearTimeout(timer);const s=doc.getSelection();if(!s||s.isCollapsed){previous?.clear();previous=null;return;}const node=s.anchorNode,element=node?.nodeType===1?node:node?.parentElement;
         const sentence=element?.closest('.es-sentence');if(!sentence||!panel.contains(sentence)||!sentence.contains(s.focusNode))return;previous=selectionHandlers.get(sentence);if(previous)timer=setTimeout(previous.selected,440);}
       doc.addEventListener('selectionchange',changed);return()=>{clearTimeout(timer);doc.removeEventListener('selectionchange',changed);};},[]);
 
-    function start(){if(active||!ready)return;if(!settings.hasKey){navigate('settings');return;}follow.current=true;dismiss();void call.start({topic:topic.trim()||t('自由对话'),context:excerpt.map(x=>`${x.title}\n${x.snippet}`).join('\n\n')});}
+    function start(playbackOnly=false){if(active||!ready)return;if(!settings.hasKey){navigate('settings');return;}follow.current=true;dismiss();setComposerOpen(Boolean(playbackOnly));void call.start({topic:topic.trim()||t('自由对话'),context:excerpt.map(x=>`${x.title}\n${x.snippet}`).join('\n\n'),playbackOnly:Boolean(playbackOnly)});}
     function sendText(e){e.preventDefault();const text=typing.trim();if(!text||!live)return;job('text',async()=>{await call.sendText(text);if(alive.current)setTyping(old=>old.trim()===text?'':old);notify(t('文字已发送。'));});}
     async function job(name,work){if(busyRef.current)return;busyRef.current=name;setBusy(name);try{await work();}catch(e){notify(describe(e),true);}finally{busyRef.current='';if(alive.current)setBusy('');}}
     const update=async(action,payload,success)=>{const m=await req(action,payload);call.patch({memory:m});if(alive.current&&success)notify(t(success));return m;};
@@ -220,11 +244,14 @@ export function makeStudio(React,ctx,panelId) {
       });
     }
     function saveProfile(e){e.preventDefault();job('profile',async()=>{const {level,goal,notes}=profile;const m=await update('profile',{level,goal,notes},'学习档案已保存。');setProfile(m.profile);});}
-    async function lookup(action,word,sentence,el){const ticket=++lookupTicket.current;if(el){anchor.current=el;setPlacement(null);}setPop(p=>({word,sentence,action,loading:true,result:el?null:p?.result,error:''}));
-      try{const r=await req(action,{word,sentence});if(ticket===lookupTicket.current)setPop({word,sentence,action,loading:false,result:r,error:''});}catch(e){if(ticket===lookupTicket.current)setPop(p=>({...p,loading:false,error:describe(e)}));}}
-    const pick=React.useCallback((w,s,el)=>{lookup('lookup',w,s,el);},[]);
+    async function lookup(action,word,sentence,el,range){const ticket=++lookupTicket.current;if(el){anchor.current=el;setPlacement(null);}setPop(p=>{const nextRange=range!==undefined?range:(p?.sentence===sentence&&p?.word===word?p.range:findRangeForPhrase(sentence,word));return {word,sentence,action,range:nextRange,loading:true,result:el?null:p?.result,error:''};});
+      try{const r=await req(action,{word,sentence});if(ticket===lookupTicket.current)setPop(p=>({word,sentence,action,range:range!==undefined?range:p?.range??null,loading:false,result:r,error:''}));}catch(e){if(ticket===lookupTicket.current)setPop(p=>({...p,loading:false,error:describe(e)}));}}
+    const pick=React.useCallback((w,s,el,range)=>{lookup('lookup',w,s,el,range??findRangeForPhrase(s,w));},[]);
+    function expandPop(direction){if(!pop?.range)return;const next=expandRange(pop.sentence,pop.range,direction);if(!next)return;lookup('lookup',next.phrase,pop.sentence,null,next.range);}
     const popOpen=!!pop, focusBubble=useRef(false);
-    useLayoutEffect(()=>{if(!popOpen)return;const el=popEl.current,r=root.current;if(!el||!r)return;const win=r.ownerDocument.defaultView;
+    useLayoutEffect(()=>{if(!popOpen)return;const el=popEl.current,r=root.current;if(!el||!r)return;const doc=r.ownerDocument,win=doc.defaultView;
+      function keydown(e){if(e.key==='Escape'){e.preventDefault();dismiss(true);}}
+      if(compact){setPlacement(null);doc.addEventListener('keydown',keydown);return()=>doc.removeEventListener('keydown',keydown);}
       function position(){if(!anchor.current)return;const a=anchor.current.getBoundingClientRect(),b=r.getBoundingClientRect();const left=Math.max(8,b.left+6),right=Math.min(win.innerWidth-8,b.right-6),top=Math.max(6,b.top+5),bottom=Math.min(win.innerHeight-8,b.bottom-6);
         if(a.bottom<b.top||a.top>b.bottom){dismiss();return;}const width=Math.max(0,Math.min(350,right-left)),maxHeight=Math.max(64,bottom-top);const h=Math.min(el.offsetHeight,maxHeight),down=bottom-a.bottom-9,up=a.top-top-9;
         const x=Math.max(left,Math.min(right-width,a.left)),y=down>=h||down>=up?Math.max(top,Math.min(a.bottom+8,bottom-h)):Math.max(top,Math.min(a.top-8-h,bottom-h));
@@ -233,9 +260,9 @@ export function makeStudio(React,ctx,panelId) {
         const px=x-b.left-r.clientLeft+r.scrollLeft,py=y-b.top-r.clientTop+r.scrollTop;
         setPlacement(p=>p&&p.left===px&&p.top===py&&p.width===width&&p.maxHeight===maxHeight?p:{left:px,top:py,width,maxHeight});}
       position();const ro=typeof ResizeObserver==='function'?new ResizeObserver(position):null;ro?.observe(el);ro?.observe(r);win.addEventListener('resize',position);r.addEventListener('scroll',position,true);
-      function outside(e){if(!el.contains(e.target)&&!(anchor.current?.contains?.(e.target)))dismiss();}function keydown(e){if(e.key==='Escape'){e.preventDefault();dismiss(true);}}
-      const doc=r.ownerDocument;doc.addEventListener('pointerdown',outside);doc.addEventListener('keydown',keydown);return()=>{ro?.disconnect();win.removeEventListener('resize',position);r.removeEventListener('scroll',position,true);doc.removeEventListener('pointerdown',outside);doc.removeEventListener('keydown',keydown);};
-    },[popOpen,pop?.word,pop?.sentence,pop?.loading,pop?.result,pop?.error]);
+      function outside(e){if(!el.contains(e.target)&&!(anchor.current?.contains?.(e.target)))dismiss();}
+      doc.addEventListener('pointerdown',outside);doc.addEventListener('keydown',keydown);return()=>{ro?.disconnect();win.removeEventListener('resize',position);r.removeEventListener('scroll',position,true);doc.removeEventListener('pointerdown',outside);doc.removeEventListener('keydown',keydown);};
+    },[compact,popOpen,pop?.word,pop?.sentence,pop?.loading,pop?.result,pop?.error]);
     useLayoutEffect(()=>{if(!popOpen){focusBubble.current=false;return;}if(!placement||focusBubble.current)return;focusBubble.current=true;if(anchor.current?.matches?.(':focus-visible'))popEl.current?.querySelector('button')?.focus({preventScroll:true});},[placement,popOpen]);
     function search(){const q=query.trim();if(!q)return;const k=++searchTicket.current;setSearching(true);setResults(null);req('search',{query:q}).then(list=>{if(k===searchTicket.current)setResults(Array.isArray(list)?list:[]);},err=>{if(k===searchTicket.current)notify(describe(err),true);}).finally(()=>{if(k===searchTicket.current)setSearching(false);});}
     const exKey=x=>`${x.title}\n${x.snippet}`;
@@ -244,6 +271,8 @@ export function makeStudio(React,ctx,panelId) {
     const stateLabel=link==='down'?'本机连接中断':link==='pending'?'正在读取工作台':({idle:'准备就绪',permission:'在本机准备麦克风',connecting:'正在连接千问',live:'实时对话中',paused:'已暂停',stopping:'正在结束'})[phase];
     const rows=memory.words || [], sessions=memory.sessions || [], detail=review?sessions.find(x=>x.id===review):null;
     const saved=pop&&rows.some(x=>x.word?.toLowerCase()===(pop.result?.word||pop.word).toLowerCase());
+    const popExpand=pop?.range?expansionOptions(pop.sentence,pop.range):null;
+    const showNoMicShortcut=Boolean(notice?.err&&!active&&settings.hasKey&&notice.text.includes('无麦文字练习'));
     function saveWord(){const w=pop?.result;if(!w)return;job('word',()=>update('word',{word:w.word||pop.word,lemma:w.lemma||w.word||pop.word,meaning:w.meaning||'',phonetic:w.phonetic||'',sentence:pop.sentence,example:w.example||'',translation:w.translation||''},'已保存到生词本。'));}
     function transcript(lines){
       const visible=(lines||[]).filter(m=>m&&(m.role==='user'||m.role==='assistant')&&String(m.text||'').trim());
@@ -262,23 +291,48 @@ export function makeStudio(React,ctx,panelId) {
         </div>;
       });
     }
-    return <div className="es-root" ref={root}><style>{css}</style><div className="es-wrap">
+    return <div className={'es-root'+(mobileCallMode?' es-root-oncall':'')} data-dsh-adapt="off" ref={root}><style>{css}</style>{mobileCallMode?<div className="es-mobile-call">
+      <header className="es-mcall-top">
+        <div className="es-mcall-meta">
+          <span className={'es-status'+(live?' es-live':phase==='paused'?' es-paused':'')} role="status"><i/>{t(stateLabel)}{(live||phase==='paused')&&' · '+clock(elapsed)}</span>
+          {live&&!textOnly&&<meter className="es-mcall-meter" min="0" max="1" value={muted?0:level} aria-label={t('麦克风输入音量')} title={t('麦克风输入音量')}/>}
+          {textOnly&&<span className="es-label">{t('无麦模式')}</span>}
+        </div>
+        <div className="es-header-actions">
+          {(live||phase==='paused')&&!textOnly&&<Btn icon="keyboard" variant={composerOpen?'soft':'plain'} aria-pressed={composerOpen} aria-label={t(composerOpen?'收起键盘':'输入文字')} title={t(composerOpen?'收起键盘':'输入文字')} onClick={()=>setComposerOpen(v=>!v)}/>}
+          <Btn icon="tune" variant="plain" aria-label={t('设置')} title={t('设置')} onClick={()=>navigate('settings')}/>
+        </div>
+      </header>
+      {(phase==='connecting'||phase==='permission'||phase==='stopping'||link==='pending')&&<progress className="es-progress es-mcall-progress" aria-label={t(stateLabel)}/>}
+      {notice&&<div role={notice.err?'alert':'status'} className={'es-notice es-mcall-notice'+(notice.err?' es-error':'')}><span>{notice.text}</span><Btn variant="icononly" icon="close" aria-label={t('关闭')} onClick={call.dismissNotice}/></div>}
+      <div className="es-captions es-mcall-captions" ref={captionBox} onScroll={e=>{const el=e.currentTarget;follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<48;}}>{transcript(messages)}</div>
+      <div className="es-mcall-dock">
+        <div className="es-mcall-hint">{live&&responding?t('正在接收回复'):phase==='paused'?t('已暂停，点击「继续」恢复对话…'):textOnly&&live?t('无麦模式：外教照常语音回复，请在下方打字或用手机键盘语音输入。'):live&&muted?t('麦克风已静音，可继续使用文字。'):t('点词查释义，底部可一键扩成短语')}</div>
+        {(live||phase==='paused')&&(textOnly||composerOpen)&&<form className="es-inputrow" onSubmit={sendText}><input aria-label={t('也可以输入英文…')} placeholder={phase==='paused'?t('已暂停，点击「继续」恢复对话…'):t('也可以输入英文…')} value={typing} disabled={phase==='paused'} maxLength={2000} onChange={e=>setTyping(e.target.value)}/><button className="es-btn es-primary" disabled={!live||!typing.trim()||!!busy} type="submit"><Icon name="send"/>{t('发送')}</button></form>}
+        <div className="es-mcall-controls" role="group" aria-label={t('通话控制')}>
+          {live&&!textOnly&&<Btn icon={muted?'mute':'mic'} variant={muted?'soft':'plain'} aria-pressed={muted} onClick={mute}>{t(muted?'开启麦克风':'静音')}</Btn>}
+          {(live||phase==='paused')&&<Btn icon={phase==='paused'?'play':'pause'} variant={phase==='paused'?'soft':'plain'} onClick={phase==='paused'?resume:pause}>{t(phase==='paused'?'继续练习':'暂停')}</Btn>}
+          {live&&<Btn icon="stop" variant="plain" onClick={interrupt}>{t('打断回复')}</Btn>}
+          <Btn icon="stop" variant="primary" className="es-mcall-end" disabled={phase==='stopping'} onClick={end}>{t(live||phase==='paused'?'结束并保存':'取消连接')}</Btn>
+        </div>
+      </div>
+    </div>:<div className="es-wrap">
       <header className="es-header"><div className="es-brand"><span className="es-brandmark"><Icon name="mark" size={26}/></span><div><span className="es-kicker">ENGLISH STUDIO</span><h1>{t('英语工作台')}</h1></div></div><div className="es-header-actions">{active&&tab!=='practice'&&<Btn icon="mic" onClick={()=>navigate('practice')}>{t('返回通话')}</Btn>}<Btn icon="tune" variant={tab==='settings'?'soft':'plain'} aria-current={tab==='settings'?'page':undefined} onClick={()=>navigate('settings')}>{t('设置')}</Btn></div></header>
       <nav className="es-nav" aria-label={t('工作台导航')}>{[['practice','headphones','口语练习'],['words','book','生词本'],['history','history','练习历史']].map(([id,icon,label])=><button type="button" key={id} aria-current={tab===id?'page':undefined} className={tab===id?'es-selected':''} onClick={()=>navigate(id)}><Icon name={icon}/>{t(label)}{id==='words'&&rows.length>0&&<span className="es-count">{rows.length}</span>}</button>)}</nav>
-      {notice&&<div role={notice.err?'alert':'status'} className={'es-notice'+(notice.err?' es-error':'')}><span>{notice.text}</span>{link==='down'&&<Btn onClick={call.ensureConnected}>{t('重连')}</Btn>}<Btn variant="icononly" icon="close" aria-label={t('关闭')} onClick={call.dismissNotice}/></div>}
+      {notice&&<div role={notice.err?'alert':'status'} className={'es-notice'+(notice.err?' es-error':'')}><span>{notice.text}</span>{showNoMicShortcut&&<Btn variant="soft" onClick={()=>start(true)}>{t('改用无麦文字练习')}</Btn>}{link==='down'&&<Btn onClick={call.ensureConnected}>{t('重连')}</Btn>}<Btn variant="icononly" icon="close" aria-label={t('关闭')} onClick={call.dismissNotice}/></div>}
       {link==='down'&&!notice&&<div className="es-notice es-error">{t('本机连接中断')}<Btn onClick={call.ensureConnected}>{t('重连')}</Btn></div>}
       {saveFailed&&ready&&!active&&<div className="es-notice"><Btn onClick={retrySave} disabled={!!busy}>{t('重试保存字幕')}</Btn></div>}
       {tab==='practice'&&<div className="es-grid"><main className="es-stream">
         <section className={'es-card es-hero'+(live?' es-onair':'')}><div className="es-hero-top"><span className="es-kicker"><Icon name="headphones" size={14}/> SPEAKING ROOM</span><span className={'es-status'+(live?' es-live':phase==='paused'?' es-paused':'')} role="status"><i/>{t(stateLabel)}{(live||phase==='paused')&&' · '+clock(elapsed)}</span></div>
-          <h2>{t(active?'实时语音练习':'用英语聊一会儿')}</h2><p className="es-hero-description">{t(({idle:'选择话题，与千问自然交谈。遇到陌生表达，直接在字幕上选词。',permission:'请允许浏览器使用麦克风。若授权框未出现，请检查浏览器的麦克风权限。',connecting:'正在建立语音连接，准备好后就可以开口。',live:muted?'麦克风已静音，可继续使用文字。':'直接开口即可；你说话时会打断当前回复。',paused:'已暂停：麦克风、播放与计时已停止，话题上下文保留中。点「继续练习」接着刚才的话题聊。',stopping:'正在保存本次字幕并释放麦克风。'})[phase])}</p>
+          <h2>{t(active?'实时语音练习':'用英语聊一会儿')}</h2><p className="es-hero-description">{t(({idle:'选择话题，与千问自然交谈。遇到陌生表达，直接在字幕上选词。',permission:'请允许浏览器使用麦克风。若授权框未出现，请检查浏览器的麦克风权限。',connecting:'正在建立语音连接，准备好后就可以开口。',live:textOnly?'无麦模式：外教照常语音回复，请在下方打字或用手机键盘语音输入。':muted?'麦克风已静音，可继续使用文字。':'直接开口即可；你说话时会打断当前回复。',paused:'已暂停：麦克风、播放与计时已停止，话题上下文保留中。点「继续练习」接着刚才的话题聊。',stopping:'正在保存本次字幕并释放麦克风。'})[phase])}</p>
           {(phase==='connecting'||phase==='permission'||phase==='stopping'||link==='pending')&&<progress className="es-progress" aria-label={t(stateLabel)}/>}
-          <div className="es-hero-bottom"><div className="es-actions">{!active?<Btn variant="primary" icon={settings.hasKey?'mic':'key'} disabled={!ready} onClick={start}>{t(settings.hasKey?'开始语音练习':'配置语音连接')}<Icon name="arrow" size={14}/></Btn>:<><Btn icon="stop" variant="primary" disabled={phase==='stopping'} onClick={end}>{t(live||phase==='paused'?'结束并保存':'取消连接')}</Btn>{(live||phase==='paused')&&<Btn icon={phase==='paused'?'play':'pause'} variant={phase==='paused'?'soft':'plain'} onClick={phase==='paused'?resume:pause}>{t(phase==='paused'?'继续练习':'暂停')}</Btn>}{live&&<><Btn icon={muted?'mute':'mic'} aria-pressed={muted} onClick={mute}>{t(muted?'开启麦克风':'静音')}</Btn><Btn icon="stop" variant="flat" onClick={interrupt}>{t('打断回复')}</Btn></>}</>}</div>
-          {live&&<meter min="0" max="1" value={muted?0:level} aria-label={t('麦克风输入音量')} title={t('麦克风输入音量')}/>}</div>
+          <div className="es-hero-bottom"><div className="es-actions">{!active?<><Btn variant="primary" icon={settings.hasKey?'mic':'key'} disabled={!ready} onClick={()=>start(false)}>{t(settings.hasKey?'开始语音练习':'配置语音连接')}<Icon name="arrow" size={14}/></Btn>{settings.hasKey&&<Btn variant="plain" icon="keyboard" disabled={!ready} onClick={()=>start(true)}>{t('无麦文字练习')}</Btn>}</>:<><Btn icon="stop" variant="primary" disabled={phase==='stopping'} onClick={end}>{t(live||phase==='paused'?'结束并保存':'取消连接')}</Btn>{(live||phase==='paused')&&<Btn icon={phase==='paused'?'play':'pause'} variant={phase==='paused'?'soft':'plain'} onClick={phase==='paused'?resume:pause}>{t(phase==='paused'?'继续练习':'暂停')}</Btn>}{live&&!textOnly&&<Btn icon={muted?'mute':'mic'} aria-pressed={muted} onClick={mute}>{t(muted?'开启麦克风':'静音')}</Btn>}{live&&<Btn icon="stop" variant="flat" onClick={interrupt}>{t('打断回复')}</Btn>}</>}</div>
+          {live&&!textOnly&&<meter min="0" max="1" value={muted?0:level} aria-label={t('麦克风输入音量')} title={t('麦克风输入音量')}/>}</div>
           {(live||phase==='paused')&&<small className="es-footnote">{t('切换 DSH 页面不会结束通话；可在悬浮窗静音、暂停或结束。')}</small>}
-          {!active&&<small className="es-footnote">{!ready?t(stateLabel):settings.hasKey?t('开始后，麦克风音频会发送至百炼（{region}）。本次附带 {count} 条聊天摘录，仅使用一次；字幕保存在本机。',{region:t(settings.region==='sg'?'新加坡':'北京'),count:excerpt.length}):t('需要百炼 API Key；下方划词示例不需要密钥。')}{ready&&settings.webSearch!==false&&settings.webSearchSupported&&<span className="es-search-badge"><Icon name="search" size={12}/>{t('联网搜索已开启 · 按需搜索')}</span>}</small>}
+          {!active&&<small className="es-footnote">{!ready?t(stateLabel):settings.hasKey?t('开始后，麦克风音频会发送至百炼（{region}）。本次附带 {count} 条聊天摘录，仅使用一次；字幕保存在本机。',{region:t(settings.region==='sg'?'新加坡':'北京'),count:excerpt.length}):t('需要百炼 API Key；下方划词示例不需要密钥。')}{compact&&settings.hasKey&&<span> {t('建议佩戴耳机，可减少外放回声。')}</span>}{ready&&settings.webSearch!==false&&settings.webSearchSupported&&<span className="es-search-badge"><Icon name="search" size={12}/>{t('联网搜索已开启 · 按需搜索')}</span>}</small>}
         </section>
         {(active||messages.length>0)&&<section className="es-card es-pad"><Head over="TRANSCRIPT" title={live||phase==='paused'?'实时字幕':'本次字幕'} aside={live?<span className="es-meta">{t(responding?'正在接收回复':'等待输入')}</span>:phase==='paused'?<span className="es-meta">{t('已暂停')}</span>:null}/><div className="es-captions" ref={captionBox} onScroll={e=>{const el=e.currentTarget;follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<48;}}>{transcript(messages)}</div>{(live||phase==='paused')&&<form className="es-inputrow" onSubmit={sendText}><input aria-label={t('也可以输入英文…')} placeholder={phase==='paused'?t('已暂停，点击「继续」恢复对话…'):t('也可以输入英文…')} value={typing} disabled={phase==='paused'} maxLength={2000} onChange={e=>setTyping(e.target.value)}/><button className="es-btn" disabled={!live||!typing.trim()||!!busy} type="submit"><Icon name="send"/>{t('发送')}</button></form>}</section>}
-        <section className="es-card es-sample es-pad"><Head over="PHRASE LAB" title="互动示例" aside={<span className="es-label">{t('点击单词，拖选短语')}</span>}/><div className="es-quote"><Icon name="quote" size={22}/><p lang="en"><Sentence text={SAMPLE} onPick={pick} example/></p><button className="es-textbutton" onClick={()=>setTranslated(!translated)} aria-expanded={translated}>{t(translated?'收起参考译文':'展开参考译文')}<Icon name="chevron" size={13}/></button>{translated&&<div className="es-translation" lang="zh">让我们想想，该怎么解决这个问题。</div>}</div><div className="es-examples"><span>{t('试试这三个表达')}</span>{['figure out','address','issue'].map(w=><button key={w} type="button" className="es-chip" onClick={e=>pick(w,SAMPLE,e.currentTarget)}>{w}<Icon name="arrow" size={12}/></button>)}</div></section>
+        <section className="es-card es-sample es-pad"><Head over="PHRASE LAB" title="互动示例" aside={<span className="es-label">{t(compact?'点词查释义，底部可一键扩成短语':'点击单词，拖选短语')}</span>}/><div className="es-quote"><Icon name="quote" size={22}/><p lang="en"><Sentence text={SAMPLE} onPick={pick} example/></p><button className="es-textbutton" onClick={()=>setTranslated(!translated)} aria-expanded={translated}>{t(translated?'收起参考译文':'展开参考译文')}<Icon name="chevron" size={13}/></button>{translated&&<div className="es-translation" lang="zh">让我们想想，该怎么解决这个问题。</div>}</div><div className="es-examples"><span>{t('试试这三个表达')}</span>{['figure out','address','issue'].map(w=><button key={w} type="button" className="es-chip" onClick={e=>pick(w,SAMPLE,e.currentTarget)}>{w}<Icon name="arrow" size={12}/></button>)}</div></section>
       </main><aside className="es-stream">
         <section className="es-card es-pad"><Head over="TOPIC" title="本次话题" aside={<span className="es-heading-icon"><Icon name="topic"/></span>}/><input className="es-topic-input" aria-label={t('本次话题')} value={topic} maxLength={300} disabled={active} onChange={e=>setTopic(e.target.value)} placeholder={t('写下想练习的话题')}/><div className="es-chips">{['自由对话','咖啡店点单','工作沟通','旅行问路'].map(x=><button type="button" disabled={active} key={x} className={'es-chip'+((topic||t('自由对话'))===t(x)?' es-chosen':'')} aria-pressed={(topic||t('自由对话'))===t(x)} onClick={()=>setTopic(t(x))}>{t(x)}</button>)}</div>
           <details className="es-context"><summary><Icon name="link" size={15}/>{t('添加聊天摘录')}{!!excerpt.length&&<span className="es-count">{excerpt.length}</span>}<Icon name="chevron" size={14}/></summary><p className="es-help">{t('从 DSH 聊天中搜索，只有你选中的摘录会作为本次话题素材。')}</p><form className="es-inputrow" onSubmit={e=>{e.preventDefault();search();}}><input value={query} onChange={e=>{setQuery(e.target.value);++searchTicket.current;setResults(null);setSearching(false);}} maxLength={150} disabled={active} aria-label={t('搜索聊天关键词')} placeholder={t('搜索聊天关键词')}/><button type="submit" className="es-btn" title={t('搜索')} aria-label={t('搜索')} disabled={!ready||active||searching||!query.trim()}><Icon name="search"/></button></form>{searching&&<progress className="es-progress" aria-label={t('搜索中…')}/>} {results&&<div className="es-searchlist">{results.length===0&&<p className="es-muted">{t('没有找到匹配的摘录。')}</p>}{results.map((x,i)=><label className="es-excerpt" key={i}><input type="checkbox" disabled={active} checked={excerpt.some(y=>exKey(y)===exKey(x))} onChange={()=>choose(x)}/><span><b>{x.title}</b><small>{x.snippet}</small></span></label>)}</div>}{excerpt.length>0&&<div className="es-picked"><b>{t('已选择摘录')}</b>{excerpt.map((x,i)=><div key={i}><span>{x.title}</span><Btn icon="close" variant="icononly" disabled={active} title={t('移除')} aria-label={t('移除')} onClick={()=>choose(x)}/></div>)}</div>}</details>
@@ -325,7 +379,8 @@ export function makeStudio(React,ctx,panelId) {
           <button type="submit" className="es-btn es-primary">{t(busy==='profile'?'正在保存…':'保存学习档案')}</button>
         </fieldset></form><label className="es-switchrow"><span><b>{t('共享学习记忆')}</b><small>{t('开启后，普通 DSH 聊天与口语教练可使用学习档案、近期练习和生词来衔接学习。')}</small></span><input type="checkbox" role="switch" aria-label={t('共享学习记忆')} disabled={!ready||!!busy} aria-checked={shareDraft??!!memory.profile.share} checked={shareDraft??!!memory.profile.share} onChange={e=>toggleShare(e.target.checked)}/></label>
           <p className="es-help">{t('更改立即保存；进行中的语音练习不变，下次练习生效。')}</p><p className="es-chat-hint">{t('可在普通 DSH 聊天中问：「根据我的生词本，出三道复习题。」')}</p></section></div>}
-    </div>{pop&&<div className="es-pop" ref={popEl} role="dialog" aria-label={t('查词')} style={placement||{visibility:'hidden'}}><div className="es-popheader"><div><span className="es-kicker">WORD LENS</span><h3 lang="en">{pop.word}</h3></div><div className="es-actions"><Btn icon="audio" variant="icononly" aria-label={t('系统朗读')} title={t('系统朗读')} onClick={()=>speak(pop.word)}/><Btn icon="close" variant="icononly" aria-label={t('关闭')} onClick={()=>dismiss(true)}/></div></div>
+    </div>}{pop&&compact&&<div className="es-sheet-backdrop" aria-hidden="true" onPointerDown={()=>dismiss()}/>}{pop&&<div className={'es-pop'+(compact?' es-pop-sheet':'')} ref={popEl} role="dialog" aria-modal={compact||undefined} aria-label={t('查词')} style={compact?undefined:(placement||{visibility:'hidden'})}>{compact&&<div className="es-sheet-handle" aria-hidden="true"/>}<div className="es-popheader"><div><span className="es-kicker">WORD LENS</span><h3 lang="en">{pop.word}</h3></div><div className="es-actions"><Btn icon="audio" variant="icononly" aria-label={t('系统朗读')} title={t('系统朗读')} onClick={()=>speak(pop.word)}/><Btn icon="close" variant="icononly" aria-label={t('关闭')} onClick={()=>dismiss(true)}/></div></div>
+      {popExpand&&(popExpand.canPrev||popExpand.canNext||popExpand.canReset)&&<div className="es-phrase-expand">{popExpand.canPrev&&<button type="button" className="es-chip" disabled={pop.loading} aria-label={`${t('加前词')} ${popExpand.prevWord}`} onClick={()=>expandPop('prev')}>← +{popExpand.prevWord}</button>}{popExpand.canNext&&<button type="button" className="es-chip" disabled={pop.loading} aria-label={`${t('加后词')} ${popExpand.nextWord}`} onClick={()=>expandPop('next')}>+{popExpand.nextWord} →</button>}{popExpand.canReset&&<button type="button" className="es-textbutton" disabled={pop.loading} onClick={()=>expandPop('reset')}>{t('重置选词')}</button>}</div>}
       {pop.loading&&<progress className="es-progress" aria-label={t('查询中…')}/>} {pop.error&&<div className="es-poperror" role="alert">{pop.error} <button className="es-textbutton" type="button" onClick={()=>lookup(pop.action,pop.word,pop.sentence)}>{t('重试')}</button></div>}
       {pop.result&&<div className="es-definition"><div className="es-meta">{[pop.result.phonetic,pop.result.lemma&&pop.result.lemma!==pop.result.word?t('词元')+': '+pop.result.lemma:''].filter(Boolean).join(' · ')}</div><p>{pop.result.meaning||t('本地暂未收录。可以查询在线词典，或使用 AI 语境释义结合原句解释。')}</p>{pop.result.example&&<div className="es-example"><small>{t('例句')}</small><div lang="en">{pop.result.example}</div>{pop.result.translation&&<div className="es-help">{pop.result.translation}</div>}</div>}<span className="es-source">{pop.result.source}</span></div>}
       <div className="es-popactions"><Btn icon={saved?'check':'bookmark'} variant="soft" disabled={!ready||!!busy||saved||pop.loading||!pop.result} onClick={saveWord}>{t(saved?'已收藏':'收藏')}</Btn>{[['lookup','本地释义'],['online','在线词典'],['explain','AI 语境释义']].filter(([action])=>pop.action!==action||pop.error).map(([action,label])=><Btn variant="flat" key={action} disabled={!ready||pop.loading} onClick={()=>lookup(action,pop.word,pop.sentence)}>{t(label)}</Btn>)}</div><small className="es-disclosure">{t('在线查询只发送所选词语；AI 释义会将词语和原句发送给设置中选定的文本模型（默认跟随 DSH）。')}</small>

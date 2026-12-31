@@ -11,4 +11,5 @@ export async function apply(ctx){
   ctx.effect(()=>()=>prefs.close());
   const settings=makeSettings(ctx.credentials,prefs.global);
   await require('./bridge.cjs').setupBridge(ctx,makeStudioController({ctx,memory,settings,dictionary,createLive:require('./live.cjs').createLive}));
+  require('./dshgo.cjs').setupDshGo(ctx,{memory,settings,dictionary});
 }
