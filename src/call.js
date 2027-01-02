@@ -6,7 +6,7 @@ export const showFloatingCall=(insideStudio,state)=>!insideStudio&&(state.phase!
 // Owned by the client plugin, not by either view. Leaving a main panel only
 // unsubscribes its view; it must never close the gateway or microphone.
 export function createCall(ctx, {t, defaults, empty, dial=connect, capture=openAudio, now=()=>performance.now(), page=globalThis.window}={}) {
-  let state={link:'pending',settings:defaults,memory:empty,phase:'idle',inputMode:'voice',messages:[],responding:false,elapsed:0,level:0,muted:false,notice:null,saveFailed:false,callError:null,callVersion:0};
+  let state={link:'pending',settings:defaults,memory:empty,phase:'idle',inputMode:'voice',messages:[],responding:false,elapsed:0,level:0,muted:false,notice:null,saveFailed:false,callError:null,callVersion:0,cost:0};
   let channel, device, speech, connection, generation=0, serial=0, disposed=false;
   let timer, guard, noticeTimer, since=null, total=0, lastLevel=-Infinity, mutedBeforePause=false;
   const subscribers=new Set();
@@ -55,6 +55,11 @@ export function createCall(ctx, {t, defaults, empty, dial=connect, capture=openA
         if(ev.id&&ev.webSearch?.count>0)patch({messages:state.messages.map(m=>m.id===ev.id&&m.role==='assistant'?{...m,webSearch:ev.webSearch}:m)});
         break;
       case 'done': device?.finishPlaybackTurn?.();patch({responding:false});break;
+      case 'usage': {
+        const sessionCost=Number(ev.sessionCost), one=Number(ev.cost);
+        const nextCost=Number.isFinite(sessionCost)&&sessionCost>=0?sessionCost:(state.cost||0)+(Number.isFinite(one)?one:0);
+        patch({cost:Math.round(nextCost*100000)/100000});break;
+      }
       case 'notice': notify(describe(ev.text));break;
       case 'error': reportCallError(ev.text);device?.stopPlayback();break;
       case 'closed':
@@ -95,7 +100,7 @@ export function createCall(ctx, {t, defaults, empty, dial=connect, capture=openA
     const ticket=++serial;
     const current=()=>!disposed&&ticket===serial;
     total=0;lastLevel=-Infinity;mutedBeforePause=false;stopSpeech();notify(null);
-    patch({phase:playbackOnly?'connecting':'permission',inputMode:playbackOnly?'text':'voice',messages:[],responding:false,elapsed:0,muted:false,level:0,callError:null,callVersion:state.callVersion+1});
+    patch({phase:playbackOnly?'connecting':'permission',inputMode:playbackOnly?'text':'voice',messages:[],responding:false,elapsed:0,muted:false,level:0,callError:null,callVersion:state.callVersion+1,cost:0});
     const fault=error=>{
       if(!current())return;
       finishLocal();reportCallError(error||t('未能启动麦克风。请检查浏览器权限和输入设备。'));req('stop').catch(()=>{});

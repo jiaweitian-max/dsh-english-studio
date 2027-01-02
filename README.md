@@ -13,6 +13,15 @@
 
 同一页面的「音色」下拉框会读取[百炼官方系统音色列表](https://help.aliyun.com/zh/model-studio/omni-voice-list)，按已选模型和地域显示适用音色。获取目录不使用 API Key；联网失败时用最近一次获取的列表或内置备份。更改音色后需保存，下次练习生效。
 
+### 可选：腾讯云 TokenHub · 混元 Hy Realtime
+
+「设置 → 语音连接」顶部可以在 **百炼 · 通义千问**（默认）与 **腾讯云 · 混元** 之间切换。两家密钥分开保存在本机凭据库，互不覆盖；百炼 Key 也可继续使用环境变量 `DASHSCOPE_API_KEY`，混元 Key 对应环境变量 `TOKENHUB_API_KEY`。
+
+1. 在 [腾讯云 TokenHub 开通管理](https://console.cloud.tencent.com/tokenhub/open-management?modelType=SPEECH) 为 `hy-realtime` 开启按量计费（该模型暂不支持预付费包，按 Token 后付费、按小时结算）。
+2. 在英语工作台选择 **腾讯云 · 混元**，填入 Token API Key 保存。工作台直连 `wss://tokenhub.tencentmaas.com/v1/tenlai/ws/realtimeproxy/hy/realtime_dialogue`（协议见[官方 Hy 语音通话文档](https://cloud.tencent.com/document/product/1823/143066)），不经 TRTC 房间，使用 `Authorization: Bearer` 请求头鉴权（Key 不放进 URL 的 `api_key` 参数——那个位置只接受临时票据，填长期 Key 会报 `invalid_ticket` 401）。
+3. 默认选项为省钱调校：音色 `f1`（当前 B 端唯一开放音色）、`server_duplex_vad` 语义双工断句、**停顿预推理关闭**（官方默认开启时，说话停顿触发的撤销推理也计费）、托管联网搜索关闭。字幕栏右上角会显示本次练习按 TokenHub 单价折算的估算费用（仅供参考，以账单为准）。
+4. 限制说明：混元当前仅开放音色 `f1`；语音自动断句模式下纯打字不会自动触发回复，请直接开口；若使用腾讯云后付费抵扣代金券，需保证账户不处于欠费状态。
+
 「设置 → AI 释义模型」可以跟随 DSH 默认文本模型，或手动指定 provider、模型和推理强度。它只影响划词 AI 语境释义，不影响语音连接，也不会更改 DSH 默认模型；练习中也可保存。跟随默认时，DSH 默认模型切换后自动生效。
 
 ## 通话悬浮窗
